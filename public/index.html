@@ -270,6 +270,76 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 .skip-link:focus{top:16px}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .hero h1{max-width:760px;letter-spacing:-.035em}
+.credential-feature{
+  position:relative;
+  margin-bottom:24px;
+  padding:22px 22px 20px;
+  border:1px solid rgba(217,164,65,.32);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(217,164,65,.08),rgba(20,30,60,.32));
+  box-shadow:0 14px 34px rgba(3,7,20,.18);
+}
+.credential-feature::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:3px;
+  border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,var(--gold2),transparent);
+  opacity:.9;
+}
+.credential-feature h4{
+  margin:7px 0 8px;
+  font-size:1.12rem;
+}
+.credential-feature p{
+  line-height:1.7;
+  color:var(--muted);
+}
+.experience-group{
+  margin-bottom:28px;
+}
+.group-label{
+  display:inline-block;
+  margin:0 0 12px;
+  padding:5px 10px;
+  border:1px solid rgba(217,164,65,.28);
+  border-radius:999px;
+  color:var(--gold2);
+  background:rgba(217,164,65,.06);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.experience-group .timeline{
+  margin-top:0;
+}
+.experience-note{
+  margin-top:8px;
+  padding:18px 20px;
+  border-left:3px solid var(--gold2);
+  border-radius:0 12px 12px 0;
+  background:rgba(20,30,60,.28);
+}
+.experience-note strong{
+  display:block;
+  margin-bottom:6px;
+  color:var(--gold2);
+}
+.experience-note p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.7;
+}
+@media(max-width:900px){
+  .credential-feature{
+    padding:19px 18px 18px;
+  }
+  .experience-group{
+    margin-bottom:24px;
+  }
+}
 .hero-tag{max-width:640px;line-height:1.75}
 .hero-role{font-size:.78rem;letter-spacing:.12em}
 .hero-stats{max-width:720px}
@@ -511,30 +581,126 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
     <span class="eyebrow">Academic & Professional Background</span>
     <h2 class="sec-title">Academic depth, applied experience</h2>
     <p class="sec-sub">My academic and professional path brings together actuarial science, statistical analysis, applied data science and financial engineering. The <a href="#transcript">Academic Record</a> provides the detailed course-level evidence behind the qualifications presented here.</p>
+
     <div class="two-col">
+
       <div>
-        <h3 style="color:var(--gold2);margin-bottom:20px">Education & Certifications</h3>
+        <h3 style="color:var(--gold2);margin-bottom:20px">Education & Credentials</h3>
+
+        <div class="credential-feature">
+          <span class="when">2024 – 2026</span>
+          <h4>MSc in Financial Engineering — WorldQuant University</h4>
+          <p>Conferred 15 Dec 2026 with a <strong>92% cumulative average</strong> across <strong>39 graduate credits</strong>. Capstone Project (MScFE 690) graded <strong>100%</strong>.</p>
+          <div class="chips" style="margin-top:14px">
+            <span class="chip gold">Financial Engineering</span>
+            <span class="chip gold">Quantitative Finance</span>
+            <span class="chip">39 Graduate Credits</span>
+            <span class="chip">92% Average</span>
+          </div>
+        </div>
+
         <div class="timeline" id="eduTimeline">
-          <div class="tl-item"><span class="when">2024 – 2026</span><h4>MSc in Financial Engineering — WorldQuant University</h4><p>Conferred 15 Dec 2026 · Cumulative average 92% · 39 graduate credits · Capstone graded 100%.</p></div>
-          <div class="tl-item"><span class="when">Feb 2025</span><h4>Foundations of Financial Engineering — WQU</h4><p>8 graduate credits at 94% average (Financial Markets 95%, Financial Data 92%). Credly-verified badge.</p></div>
-          <div class="tl-item"><span class="when">Sep 2024</span><h4>Applied Data Science Lab — WQU</h4><p>Eight end-to-end ML projects, all graded ≥90% (Python, SQL, MongoDB, APIs, Plotly Dash).</p></div>
-          <div class="tl-item"><span class="when">Sep 2024</span><h4>Excel for Data & Analytics — Chegg Skills for Students</h4><p>Certificate of completion signed by Jas Singh, Vice President, Chegg.</p></div>
-          <div class="tl-item"><span class="when">Jul 2024</span><h4>Data Analytics & Visualization Job Simulation — Accenture / Forage</h4><p>Project understanding, data cleaning & modelling, visualisation & storytelling, client presentation across 7 datasets.</p></div>
-          <div class="tl-item"><span class="when">Jun 2012</span><h4>Certified Securities & Investment Analyst (CSIA/CIFA) Part One — KASNEB</h4><p>Passed all prescribed papers (SA11–SA23).</p></div>
-          <div class="tl-item"><span class="when">2010 – 2014</span><h4>BSc in Actuarial Science — Kisii University</h4><p>Second Class Honours, Upper Division · Faculty of Commerce · 42 courses across Years 1–4.</p></div>
+          <div class="tl-item">
+            <span class="when">2010 – 2014</span>
+            <h4>BSc in Actuarial Science — Kisii University</h4>
+            <p>Second Class Honours, Upper Division · Faculty of Commerce · 42 courses across Years 1–4.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="when">Feb 2025</span>
+            <h4>Foundations of Financial Engineering — WQU</h4>
+            <p>8 graduate credits at 94% average, including Financial Markets (95%) and Financial Data (92%). Credly-verified badge.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="when">Sep 2024</span>
+            <h4>Applied Data Science Lab — WQU</h4>
+            <p>Eight end-to-end machine-learning projects, all graded ≥90%, covering Python, SQL, MongoDB, APIs and Plotly Dash.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="when">Sep 2024</span>
+            <h4>Excel for Data & Analytics — Chegg Skills for Students</h4>
+            <p>Certificate of completion signed by Jas Singh, Vice President, Chegg.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="when">Jul 2024</span>
+            <h4>Data Analytics & Visualization Job Simulation — Accenture / Forage</h4>
+            <p>Project understanding, data cleaning and modelling, visualisation and storytelling, and client presentation across seven datasets.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="when">Jun 2012</span>
+            <h4>Certified Securities & Investment Analyst (CSIA/CIFA) Part One — KASNEB</h4>
+            <p>Historical CSIA Part One credential; passed all prescribed papers (SA11–SA23). The credential predates KASNEB's later CIFA naming.</p>
+          </div>
         </div>
       </div>
+
       <div>
         <h3 style="color:var(--gold2);margin-bottom:20px">Professional Experience</h3>
-        <div class="timeline" id="expTimeline">
-          <div class="tl-item"><span class="when">Mar 2017 – Present</span><h4>Data Analytics Freelancer — Essayshark.com</h4><p>Statistical analysis, predictive modelling and BI dashboards (R, Python, SPSS, Power BI, Tableau) for international research clients; objectives and data requirements agreed at kickoff, multiple concurrent projects delivered on deadline.</p></div>
-          <div class="tl-item"><span class="when">Apr – Jun 2019</span><h4>Huduma Number Registration Clerk — NIIMS, Government of Kenya</h4><p>Biometric and identity data capture at national scale; guided citizens through registration, operated biometric devices, checked record integrity and coordinated daily summaries with supervisors and field officers.</p></div>
-          <div class="tl-item"><span class="when">Aug 2016 – Feb 2017</span><h4>Contract Sales Staff — Commercial Bank of Africa</h4><p>Client onboarding, account-opening documentation and sales metrics tracking; identified customer financial needs, recommended appropriate banking products and exceeded monthly targets.</p></div>
-          <div class="tl-item"><span class="when">Sep 2014 – Dec 2015</span><h4>Mathematics & Business Studies Teacher — Kiiri Secondary School</h4><p>Lesson planning, differentiated instruction and individualised learner support — the foundation of my training practice.</p></div>
-          <div class="tl-item"><span class="when">May – Jul 2014</span><h4>Actuarial Intern — Amica Sacco Ltd</h4><p>Risk-exposure modelling and financial analysis; supported procurement, reporting and Sacco product sales implementation.</p></div>
-          <div class="tl-item"><span class="when">2020 – 2023</span><h4>Treasurer, Christian Education Dept — A.I.C. Kandara</h4><p>Financial records and accounts, leadership reporting, and compliance policies & procedures for accountability.</p></div>
+
+        <div class="experience-group">
+          <span class="group-label">Analytics & Data</span>
+
+          <div class="timeline" id="expTimeline">
+            <div class="tl-item">
+              <span class="when">Mar 2017 – Present</span>
+              <h4>Data Analytics Freelancer — Essayshark.com</h4>
+              <p>Statistical analysis, predictive modelling and BI dashboards using R, Python, SPSS, Power BI and Tableau for international research clients. Projects are scoped around defined objectives and data requirements, with multiple concurrent engagements delivered to deadline.</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="when">Apr – Jun 2019</span>
+              <h4>Huduma Number Registration Clerk — NIIMS, Government of Kenya</h4>
+              <p>Supported biometric and identity-data capture at national scale; operated biometric devices, checked record integrity, guided citizens through registration and coordinated daily summaries with supervisors and field officers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-group">
+          <span class="group-label">Earlier Professional Foundations</span>
+
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="when">Aug 2016 – Feb 2017</span>
+              <h4>Contract Sales Staff — Commercial Bank of Africa</h4>
+              <p>Client onboarding, account-opening documentation and sales-metrics tracking; identified customer financial needs, recommended appropriate banking products and exceeded monthly targets.</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="when">Sep 2014 – Dec 2015</span>
+              <h4>Mathematics & Business Studies Teacher — Kiiri Secondary School</h4>
+              <p>Lesson planning, differentiated instruction and individualised learner support — experience that continues to inform my training and technical communication practice.</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="when">May – Jul 2014</span>
+              <h4>Actuarial Intern — Amica Sacco Ltd</h4>
+              <p>Supported risk-exposure modelling and financial analysis alongside procurement, reporting and Sacco product-sales implementation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-group">
+          <span class="group-label">Governance & Operations</span>
+
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="when">2020 – 2023</span>
+              <h4>Treasurer, Christian Education Dept — A.I.C. Kandara</h4>
+              <p>Maintained financial records and accounts, prepared leadership reporting, and supported compliance policies and procedures for accountability.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-note">
+          <strong>Professional through-line</strong>
+          <p>Across these roles, the common thread is structured problem-solving: working with quantitative information, maintaining reliable records, communicating findings clearly and supporting decisions with evidence.</p>
         </div>
       </div>
+
     </div>
   </div>
 </section>
