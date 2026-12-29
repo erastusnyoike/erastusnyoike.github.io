@@ -827,14 +827,14 @@ function localAnswer(q){
   if(best&&bestScore>2)return best.a();
   return 'I can help with: services & pricing approach, full academic transcript & grades, capstone research details, qualifications & Credly badges, tools & stack (including survey/official-statistics and operations skills), risk/actuarial consulting, training offerings, references (on request), and how to hire Erastus (email, WhatsApp or contact form). Could you rephrase using one of these topics?';
 }
-function aiConfig(){return {endpoint:'/api/chat',model:'@cf/meta/llama-3.1-8b-instruct'};}
+function aiConfig(){return {endpoint:'/api/chat',model:'@cf/google/gemma-4-26b-a4b-it'};}
 function sysPrompt(){return 'You are the customer-support assistant on the professional website of Erastus Gitau Nyoike, a Kenya-based financial engineer and data scientist (MScFE WorldQuant University 2026, 92%; BSc Actuarial Science Kisii 2014; KASNEB CSIA/CIFA). Services: '+liveServices().join('; ')+'. The site publishes his full transcript and KASNEB paper results; professional references are available on request only (do not invent referee names or contacts). Live contact links: email mailto:actuarynyoike@gmail.com, WhatsApp https://wa.me/254742419979, alternate phone tel:+254716740436, Credly https://www.credly.com/users/erastus-nyoike/badges/credly. He is based in Juja, Kenya (no postal address is published). Answer briefly, professionally, and only from these facts; if unknown, invite the visitor to use the contact form.';}
 function sendChat(){
   var inp=qs('#chatInput');var q=inp.value.trim();if(!q)return;inp.value='';addMsg(q,'user');
   addMsg('thinking…','sys');
-  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'support',question:q,system:sysPrompt()})})
+  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})})
   .then(function(r){if(!r.ok)throw 0;return r.json();})
-  .then(function(j){var last=qs('#chatBody').lastChild;if(last&&last.classList.contains('sys'))last.remove();addMsg(j.response||localAnswer(q),'bot');})
+  .then(function(j){var last=qs('#chatBody').lastChild;if(last&&last.classList.contains('sys'))last.remove();addMsg(j.answer||localAnswer(q),'bot');})
   .catch(function(){var last=qs('#chatBody').lastChild;if(last&&last.classList.contains('sys'))last.remove();addMsg(localAnswer(q)+'\n(Live AI unavailable — answered from the verified local knowledge base.)','bot');});
 }
 qs('#chatFab').addEventListener('click',function(){chatOpen=!chatOpen;qs('#chatPanel').classList.toggle('open',chatOpen);if(chatOpen&&qs('#chatBody').children.length===0){addMsg('Welcome! I am the AI assistant for Erastus Nyoike\'s professional site. How may I help you today?','bot');}});
@@ -998,3 +998,5 @@ function renderTab(tab){
     qs('#seoBtn').addEventListener('click',function(){qs('#metaView').value=regenSeo();toast('SEO regenerated');});
     qs('#metaView').value=document.querySelector('meta[name="description"]').getAttribute('content');
   }
+}
+</script>
