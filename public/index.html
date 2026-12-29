@@ -659,42 +659,104 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="work" style="background:var(--bg2)">
   <div class="container">
     <span class="eyebrow">Work & Research</span>
-    <h2 class="sec-title">Research, modelling and applied analytics</h2>
+    <h2 class="sec-title">Selected research and applied analytics</h2>
+    <p class="sec-sub">A selection of quantitative research, machine-learning projects and applied analytics work demonstrating how I move from a defined question to a reproducible analytical result.</p>
+
     <div class="capstone" style="margin-bottom:34px">
-      <span class="tag" style="position:static;display:inline-block;margin-bottom:12px">Research Case Study · MScFE 690 · Grade 100%</span>
-      <h3 style="font-size:1.5rem">Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100</h3>
-      <p class="cap-meta">Group 17850 · Erastus Gitau Nyoike & Given Phazamisa Mashele · Instructor: Professor Tiberiu Stoica · Submitted 23 Nov 2026 · Presented Nov 2026</p>
-      <p style="color:var(--muted);margin-top:10px">The capstone investigated how market regimes affect option-volatility behaviour and incorporated a three-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1). The study used historical training data, walk-forward out-of-sample evaluation and Monte Carlo stress testing to examine regime-aware option exposure. Results are presented as research findings from a simulation and backtesting study, not as evidence of guaranteed live-market performance.</p>
+      <span class="tag" style="position:static;display:inline-block;margin-bottom:12px">Featured Research · MScFE 690 · Grade 100%</span>
+      <h3 style="font-size:1.5rem">Effect of Market Regime on Option Volatility</h3>
+      <p class="cap-meta">Dynamic adaptive options trading system for the NASDAQ-100 · Group 17850 · Erastus Gitau Nyoike & Given Phazamisa Mashele · Instructor: Professor Tiberiu Stoica · November 2026</p>
+
+      <p style="color:var(--muted);margin-top:10px">The capstone examined how changing market regimes affect option-volatility behaviour. The research combined a three-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1), historical training data, walk-forward out-of-sample evaluation and Monte Carlo stress testing to investigate regime-aware option exposure.</p>
+
+      <p style="color:var(--muted);margin-top:10px">The reported metrics are results from the study's simulation and backtesting framework. They are presented as research findings and should not be interpreted as evidence of guaranteed live-market performance or investment returns.</p>
+
       <div class="cap-metrics">
-        <div class="metric"><b>13.54</b><span>Sharpe (OOS)</span></div>
-        <div class="metric"><b>30.96</b><span>Sortino (OOS)</span></div>
-        <div class="metric"><b>−2.1%</b><span>Max Drawdown</span></div>
-        <div class="metric"><b>18.53%</b><span>Alpha: Regime Timing</span></div>
-        <div class="metric"><b>98.2%</b><span>Regime Persistence</span></div>
+        <div class="metric"><b>13.54</b><span>Sharpe · OOS</span></div>
+        <div class="metric"><b>30.96</b><span>Sortino · OOS</span></div>
+        <div class="metric"><b>−2.1%</b><span>Maximum drawdown</span></div>
+        <div class="metric"><b>18.53%</b><span>Regime-timing alpha</span></div>
+        <div class="metric"><b>98.2%</b><span>Regime persistence</span></div>
         <div class="metric"><b>−20.04%</b><span>22-day 99% VaR</span></div>
-        <div class="metric"><b>−23.50%</b><span>99% Expected Shortfall</span></div>
+        <div class="metric"><b>−23.50%</b><span>99% expected shortfall</span></div>
       </div>
+
       <div class="chips">
-        <span class="chip gold">Hidden Markov Models</span><span class="chip gold">MS-GARCH(1,1)</span><span class="chip">Python · hmmlearn · arch · yfinance</span><span class="chip">Monte Carlo Stress Testing</span><span class="chip">Walk-Forward Validation</span><span class="chip">Seed sensitivity 19.68–32.67 (disclosed)</span><span class="chip">Simulation-based, not live alpha (disclosed)</span>
+        <span class="chip gold">Hidden Markov Models</span>
+        <span class="chip gold">MS-GARCH(1,1)</span>
+        <span class="chip">Python · hmmlearn · arch · yfinance</span>
+        <span class="chip">Monte Carlo stress testing</span>
+        <span class="chip">Walk-forward validation</span>
+        <span class="chip">Seed sensitivity disclosed</span>
+        <span class="chip">Simulation-based, not live alpha</span>
       </div>
+
       <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1aImUAA7RJpzCJMmQ-R_X_uMXDGH39267?usp=sharing" target="_blank" rel="noopener">View Source Code Repository</a>
       </div>
     </div>
+
+    <h3 style="font-size:1.25rem;margin:0 0 18px">Selected applied analytics</h3>
+
     <div class="grid grid-3" id="projectGrid">
-      <div class="card"><span class="tag">Data Viz · Correlation</span><h3>Housing in Mexico</h3><p>21,000-property dataset: CSV ingestion and cleaning, visualisation build-out, and correlation analysis of price drivers (size vs location).</p></div>
-      <div class="card"><span class="tag">ML · Regression</span><h3>Apartment Sales in Buenos Aires</h3><p>Linear regression price prediction with an ETL pipeline for imputation and categorical encoding; overfitting reduced to lift performance.</p></div>
-      <div class="card"><span class="tag">Time Series · NoSQL</span><h3>Air Quality Forecasting, Nairobi</h3><p>ARMA modelling of particulate matter extracted from MongoDB via pymongo, improved through hyperparameter tuning.</p></div>
-      <div class="card"><span class="tag">ML · Classification</span><h3>Earthquake Damage in Nepal</h3><p>Logistic regression and decision trees on SQLite-extracted data; bias audit revealing discrimination risk in damage prediction.</p></div>
-      <div class="card"><span class="tag">ML · Imbalanced Data</span><h3>Bankruptcy Prediction, Poland</h3><p>Random forest and gradient boosting; Linux CLI workflows, resampling for imbalance, precision/recall-driven evaluation.</p></div>
-      <div class="card"><span class="tag">ML · Clustering</span><h3>Customer Segmentation, US</h3><p>K-means consumer clustering with PCA visualisation and an interactive Plotly Dash dashboard for stakeholder exploration.</p></div>
-      <div class="card"><span class="tag">Statistics · A/B Testing</span><h3>Enrolment A/B Test, WQU</h3><p>Chi-square campaign testing with custom Python ETL classes and a three-tier interactive data application.</p></div>
-      <div class="card"><span class="tag">ML · Time Series · API</span><h3>Volatility Forecasting in India</h3><p>GARCH time-series model; REST API data acquisition, SQLite storage, and a custom API serving model predictions.</p></div>
-      <div class="card"><span class="tag">Consulting · BI</span><h3>Freelance Analytics Portfolio</h3><p>50+ client studies since 2017: hypothesis testing, regression, hierarchical models and executive dashboards (Power BI, Tableau, Excel).</p></div>
+      <div class="card">
+        <span class="tag">Quantitative Finance · Time Series</span>
+        <h3>Volatility Forecasting in India</h3>
+        <p>GARCH time-series modelling supported by REST API data acquisition, SQLite storage and a custom API serving model predictions.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Data Science · Time Series</span>
+        <h3>Air Quality Forecasting, Nairobi</h3>
+        <p>ARMA modelling of particulate matter extracted from MongoDB through pymongo, with model selection and hyperparameter tuning.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Machine Learning · Regression</span>
+        <h3>Apartment Sales in Buenos Aires</h3>
+        <p>Linear-regression price prediction supported by an ETL workflow for imputation and categorical encoding, with overfitting controls.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Machine Learning · Classification</span>
+        <h3>Earthquake Damage in Nepal</h3>
+        <p>Logistic regression and decision-tree modelling using SQLite-extracted data, including a bias audit examining discrimination risk.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Machine Learning · Imbalanced Data</span>
+        <h3>Bankruptcy Prediction, Poland</h3>
+        <p>Random-forest and gradient-boosting models with resampling for class imbalance and precision/recall-focused evaluation.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Machine Learning · Clustering</span>
+        <h3>Customer Segmentation, US</h3>
+        <p>K-means clustering with PCA visualisation and an interactive Plotly Dash dashboard for stakeholder exploration.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Statistics · A/B Testing</span>
+        <h3>Enrolment A/B Test, WQU</h3>
+        <p>Chi-square campaign testing with custom Python ETL classes and a three-tier interactive data application.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Data Visualisation · Correlation</span>
+        <h3>Housing in Mexico</h3>
+        <p>Analysis of a 21,000-property dataset covering CSV ingestion, data cleaning, visualisation and correlation analysis of price drivers.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Consulting · Business Intelligence</span>
+        <h3>Freelance Analytics Portfolio</h3>
+        <p>50+ client studies since 2017 spanning hypothesis testing, regression, hierarchical models and executive dashboards using Power BI, Tableau and Excel.</p>
+      </div>
     </div>
+
+    <p style="margin-top:22px;color:var(--muted);font-size:.9rem">The projects above represent academic, research and applied analytical work. Their inclusion demonstrates methods and experience rather than a claim of commercial investment performance.</p>
   </div>
 </section>
-
 <section id="services">
   <div class="container">
     <span class="eyebrow">Services</span>
