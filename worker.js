@@ -129,9 +129,26 @@ async function handleChat(request, env) {
     );
   }
 
-  try {
-    const body = await request.json();
+  let body;
 
+  try {
+    body = await request.json();
+  } catch (error) {
+    console.error("Invalid JSON request:", error);
+
+    return new Response(
+      JSON.stringify({ error: "Invalid JSON." }),
+      {
+        status: 400,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        }
+      }
+    );
+  }
+
+  try {
     const mode =
       typeof body?.mode === "string"
         ? body.mode.trim().toLowerCase()
