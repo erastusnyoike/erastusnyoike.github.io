@@ -59,14 +59,21 @@ The professional site publishes the academic record.
 - WorldQuant University MScFE record: 10 courses, 39 credits, 92%.
 - KASNEB SA11-SA23 results are recorded as PASS.
 
+EXPERIENCE
+Erastus Gitau Nyoike has eight-plus years of hands-on analytics delivery experience.
+
 CAPSTONE
 The MSc Financial Engineering capstone is:
-"MScFE 690 Dynamic Adaptive Options Trading System."
+"Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100."
 
-The project uses:
-- Hidden Markov Models (HMM).
-- MS-GARCH / Markov-switching GARCH modelling.
-- Dynamic/adaptive options trading methodology.
+The project is MScFE 690 and received a grade of 100%.
+
+The research uses:
+- A three-state Gaussian Hidden Markov Model (HMM).
+- Markov-Switching GARCH(1,1) modelling.
+- A dynamic/adaptive options trading methodology.
+- Walk-forward evaluation for the NASDAQ-100.
+- Historical option-market analysis and regime-aware strategy evaluation.
 
 Reported project results:
 - Grade: 100%.
@@ -96,6 +103,7 @@ Relevant technical areas include:
 
 ANSWERING RULES
 For "What services do you offer?", list the six service areas above.
+For MSc Financial Engineering result, credits, or university questions, explicitly state WorldQuant University, the 92% MScFE result, 39 credits, and 10 courses.
 For "How do I hire you?", provide the engagement flow and contact options above.
 For "Tell me about your capstone", provide the MScFE 690 title, methods, grade,
 and reported performance metrics above.
