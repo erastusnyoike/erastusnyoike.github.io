@@ -27,8 +27,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erastus Gitau Nyoike, MScFE | Financial Engineer, Data Scientist & Quantitative Analyst Kenya</title>
-<meta name="description" content="Erastus Gitau Nyoike is a financial engineer, data scientist and quantitative analyst (MScFE, WorldQuant University, 92%). Full transcript, KASNEB CSIA/CIFA and services: quantitative research, financial modelling, machine learning, risk management, BI dashboards, statistical & survey consulting. Juja, Kenya — available globally.">
+<title>Erastus Gitau Nyoike, MScFE | Financial Engineer, Quantitative Analyst & Data Scientist</title>
+<meta name="description" content="Erastus Gitau Nyoike is a financial engineer, quantitative analyst and data scientist based in Kenya. MSc Financial Engineering from WorldQuant University (92%), BSc Actuarial Science, and experience spanning quantitative research, data analytics, machine learning, risk and statistical consulting.">
 <meta name="keywords" content="financial engineer Kenya, quantitative analyst, data scientist Nairobi, MScFE, actuarial consultant, machine learning consultant, Power BI dashboards, risk management VaR, GARCH HMM modelling, statistical consulting, survey design, WorldQuant University, KASNEB CIFA CSIA">
 <meta name="author" content="Erastus Gitau Nyoike">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -269,7 +269,119 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 .skip-link{position:fixed;left:16px;top:-60px;z-index:2000;background:var(--gold2);color:#141005;padding:10px 16px;border-radius:10px;font-weight:800;transition:top .2s}
 .skip-link:focus{top:16px}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.hero h1{max-width:760px;letter-spacing:-.035em}
+.hero-tag{max-width:640px;line-height:1.75}
+.hero-role{font-size:.78rem;letter-spacing:.12em}
+.hero-stats{max-width:720px}
+.stat{background:rgba(20,30,60,.38);backdrop-filter:blur(8px)}
+.sec-title{letter-spacing:-.025em}
+.sec-sub{font-size:.98rem;line-height:1.75}
+.card{box-shadow:0 10px 28px rgba(3,7,20,.18)}
+.card:hover{transform:translateY(-3px);border-color:rgba(217,164,65,.42)}
+.tl-item p{line-height:1.7}
+.capstone{box-shadow:0 20px 48px rgba(3,7,20,.28)}
+.svc-card p,.svc-card ul li{line-height:1.65}
+.step p{line-height:1.7}
+@media(max-width:900px){
+  .hero{padding-top:118px}
+  .hero h1{letter-spacing:-.025em}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* V2 executive presentation refinement */
+.hero{
+  padding-bottom:96px;
+}
+.hero h1{
+  max-width:820px;
+  line-height:1.04;
+}
+.hero-tag{
+  max-width:700px;
+  font-size:1.04rem;
+}
+.hero-stats{
+  gap:12px;
+}
+.stat{
+  min-height:92px;
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.stat b{
+  display:block;
+  line-height:1;
+  margin-bottom:7px;
+}
+.stat span{
+  display:block;
+  font-size:.78rem;
+  font-weight:700;
+}
+.stat small{
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.67rem;
+  line-height:1.35;
+}
+.sec-title{
+  max-width:850px;
+}
+.sec-sub{
+  max-width:820px;
+}
+.about-grid{
+  align-items:center;
+}
+.capstone{
+  position:relative;
+  overflow:hidden;
+}
+.capstone::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:3px;
+  background:linear-gradient(90deg,var(--gold2),transparent);
+  opacity:.8;
+}
+.svc-card h3{
+  line-height:1.25;
+}
+.svc-card .req-btn{
+  margin-top:6px;
+}
+.step h3,.step h4{
+  letter-spacing:-.01em;
+}
+.contact-grid{
+  align-items:start;
+}
+@media(max-width:900px){
+  .hero{
+    padding-bottom:76px;
+  }
+  .hero h1{
+    max-width:680px;
+    line-height:1.08;
+  }
+  .hero-tag{
+    font-size:1rem;
+  }
+  .hero-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:560px){
+  .hero-stats{
+    grid-template-columns:1fr;
+  }
+  .stat{
+    min-height:0;
+  }
+}
 </style>
 </head>
 <body>
@@ -302,17 +414,17 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
   <div class="container hero-grid">
     <div>
       <span class="hero-role">Financial Engineer · Data Scientist · Quantitative Analyst</span>
-      <h1>Turning complex data into <em>decisive financial advantage</em>.</h1>
-      <p class="hero-tag">I help institutions, researchers and growing businesses price risk, forecast markets and operationalise data — combining actuarial rigour, machine learning and 8+ years of hands-on analytics delivery.</p>
+      <h1>Financial engineering, quantitative research and <em>data science for better decisions</em>.</h1>
+      <p class="hero-tag">I combine financial engineering, actuarial training and applied data science to develop reproducible models, analytical workflows and decision tools for quantitative research, risk analysis and business problems.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#services">Explore Services</a>
-        <a class="btn btn-ghost" href="#transcript">View Full Transcript</a>
+        <a class="btn btn-ghost" href="#transcript">View Academic Record</a>
       </div>
       <div class="hero-stats" id="heroStats">
-        <div class="stat"><b>92%</b><span>MScFE Average</span></div>
-        <div class="stat"><b>8+</b><span>Years in Analytics</span></div>
-        <div class="stat"><b>39</b><span>Graduate Credits</span></div>
-        <div class="stat"><b>100%</b><span>Capstone Score</span></div>
+        <div class="stat"><b>92%</b><span>MScFE Average</span><small>WorldQuant University</small></div>
+        <div class="stat"><b>8+</b><span>Applied professional experience</span><small>Analytics, research &amp; data</small></div>
+        <div class="stat"><b>39</b><span>Graduate Credits</span><small>MSc Financial Engineering</small></div>
+        <div class="stat"><b>100%</b><span>Research Project</span><small>MScFE 690</small></div>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -344,7 +456,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
         <text x="30" y="40" fill="#9aa7c4" font-size="13" font-family="monospace">REGIME-AWARE VOLATILITY · NDX/VXN</text>
         <text x="30" y="400" fill="#d9a441" font-size="12" font-family="monospace">HMM · MS-GARCH(1,1) · MONTE CARLO</text>
       </svg>
-      <div class="hero-badge">Status: <b>Available for consulting & research engagements</b></div>
+      <div class="hero-badge">Status: <b>Available for consulting, research & analytical engagements</b></div>
     </div>
   </div>
 </section>
@@ -353,7 +465,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
   <div class="container cred-row">
     <span>WorldQuant University — MScFE</span>
     <span>Kisii University — BSc Actuarial Science</span>
-    <span>KASNEB — CSIA / CIFA</span>
+    <span>KASNEB — CSIA Part One</span>
     <span>Accenture (Forage) Certified</span>
     <span>DEAC-Accredited Programme</span>
   </div>
@@ -362,7 +474,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="about">
   <div class="container">
     <span class="eyebrow">Professional Profile</span>
-    <h2 class="sec-title">A quantitative partner, not just an analyst</h2>
+    <h2 class="sec-title">A quantitative practice built around evidence</h2>
     <div class="about-grid">
       <div class="about-visual" aria-hidden="true">
         <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg">
@@ -380,12 +492,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
         </svg>
       </div>
       <div>
-        <p style="color:var(--muted)">I am Erastus Gitau Nyoike — a financial engineer and data scientist based in Juja, Kenya, serving clients across Africa and globally. My practice sits at the intersection of actuarial science, quantitative finance and modern machine learning: I design models that price, hedge and forecast; I build data pipelines and dashboards that make evidence visible; and I translate every result into language decision-makers can act on.</p>
-        <p style="color:var(--muted);margin-top:14px">With a Master of Science in Financial Engineering (WorldQuant University, 92% average), a BSc in Actuarial Science (Second Class Honours, Upper Division) and KASNEB securities-analyst certification, I bring regulated-industry discipline to every engagement — documented methodology, reproducible code, and honest limitation reporting.</p>
+        <p style="color:var(--muted)">I am Erastus Gitau Nyoike, a financial engineer, quantitative analyst and data science professional based in Juja Town, Kenya. My professional development combines actuarial science, financial engineering and applied data analytics, with a focus on turning complex datasets and quantitative methods into evidence that decision-makers can use.</p>
+        <p style="color:var(--muted);margin-top:14px">I hold a Master of Science in Financial Engineering from WorldQuant University, completed with a 92% cumulative average across 39 graduate credits, and a BSc in Actuarial Science from Kisii University with Second Class Honours, Upper Division. My approach is grounded in methodological discipline, reproducible analysis, data quality and clear communication of assumptions and limitations.</p>
         <ul class="about-list">
-          <li>Graduate-level quantitative modelling: stochastic calculus, econometrics, derivative pricing, Monte Carlo.</li>
-          <li>End-to-end data engineering: APIs, SQL/NoSQL, ETL pipelines, reproducible Python workflows.</li>
-          <li>Decision-ready communication: dashboards, technical reports and executive summaries.</li>
+          <li>Quantitative finance: financial econometrics, derivative pricing, stochastic modelling, portfolio management and risk analysis.</li>
+          <li>Applied data science: Python, R, SQL, databases, APIs, ETL workflows, machine learning and data visualisation.</li>
+          <li>Decision-ready communication: dashboards, technical reports, research documentation and concise explanations for non-technical stakeholders.</li>
           <li>Field-proven data operations: national-scale biometric surveys, banking sales analytics, freelance consulting since 2017.</li>
           <li>Operations & governance backbone: records management, procurement and payment tracking, compliance reporting and stakeholder coordination honed across banking, government and community treasury roles.</li>
         </ul>
@@ -397,8 +509,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="background" style="background:var(--bg2)">
   <div class="container">
     <span class="eyebrow">Academic & Professional Background</span>
-    <h2 class="sec-title">Verified credentials, continuous practice</h2>
-    <p class="sec-sub">Every claim on this site maps to an issued certificate, transcript or badge — full course-by-course record in the <a href="#transcript">Transcript</a> section; verification references available on request.</p>
+    <h2 class="sec-title">Academic depth, applied experience</h2>
+    <p class="sec-sub">My academic and professional path brings together actuarial science, statistical analysis, applied data science and financial engineering. The <a href="#transcript">Academic Record</a> provides the detailed course-level evidence behind the qualifications presented here.</p>
     <div class="two-col">
       <div>
         <h3 style="color:var(--gold2);margin-bottom:20px">Education & Certifications</h3>
@@ -547,12 +659,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="work" style="background:var(--bg2)">
   <div class="container">
     <span class="eyebrow">Work & Research</span>
-    <h2 class="sec-title">Selected engagements and research</h2>
+    <h2 class="sec-title">Research, modelling and applied analytics</h2>
     <div class="capstone" style="margin-bottom:34px">
-      <span class="tag" style="position:static;display:inline-block;margin-bottom:12px">Flagship Research · MScFE 690 · Grade 100%</span>
+      <span class="tag" style="position:static;display:inline-block;margin-bottom:12px">Research Case Study · MScFE 690 · Grade 100%</span>
       <h3 style="font-size:1.5rem">Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100</h3>
       <p class="cap-meta">Group 17850 · Erastus Gitau Nyoike & Given Phazamisa Mashele · Instructor: Professor Tiberiu Stoica · Submitted 23 Nov 2026 · Presented Nov 2026</p>
-      <p style="color:var(--muted);margin-top:10px">Regime-aware trading system coupling a 3-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1) to adapt NDX option exposure across Bull, Normal and Bear regimes. Trained Jan 2015–Sep 2024 (~2,390 days); walk-forward out-of-sample Oct 2024–Sep 2026 (~500 days) with 2 bps costs + 1 bp slippage; 1,000-path Monte Carlo stress testing with Student-t(8) shocks.</p>
+      <p style="color:var(--muted);margin-top:10px">The capstone investigated how market regimes affect option-volatility behaviour and incorporated a three-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1). The study used historical training data, walk-forward out-of-sample evaluation and Monte Carlo stress testing to examine regime-aware option exposure. Results are presented as research findings from a simulation and backtesting study, not as evidence of guaranteed live-market performance.</p>
       <div class="cap-metrics">
         <div class="metric"><b>13.54</b><span>Sharpe (OOS)</span></div>
         <div class="metric"><b>30.96</b><span>Sortino (OOS)</span></div>
@@ -586,8 +698,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="services">
   <div class="container">
     <span class="eyebrow">Services</span>
-    <h2 class="sec-title">What I can do for you</h2>
-    <p class="sec-sub">Engagements are scoped, documented and delivered with reproducible code and clear limitation statements. Remote-first; available for retainers, fixed-scope projects and advisory roles.</p>
+    <h2 class="sec-title">Where quantitative analysis can add value</h2>
+    <p class="sec-sub">I provide structured analytical support across quantitative finance, data science, risk, research and training. Engagements are scoped around the client problem, documented clearly and delivered with reproducible methods and explicit assumptions and limitations.</p>
     <div class="grid grid-3" id="serviceGrid">
       <div class="card svc-card"><div class="svc-icon">∫</div><h3>Quantitative Research & Financial Modelling</h3><p>Derivative pricing, stochastic and econometric models, Monte Carlo simulation, model calibration and validation for desks, funds and treasuries.</p><ul><li>Option & fixed-income valuation</li><li>Yield-curve and volatility modelling</li><li>Research reports with reproducible code</li></ul><button type="button" class="btn btn-gold req-btn" data-service="Quantitative Research & Financial Modelling">Request Proposal</button></div>
       <div class="card svc-card"><div class="svc-icon">📊</div><h3>Data Analytics & Business Intelligence</h3><p>From raw files to decision dashboards: cleaning, ETL pipelines, warehousing (SQL/NoSQL) and stakeholder-ready visualisation.</p><ul><li>Power BI / Tableau / Plotly Dash dashboards</li><li>Automated reporting pipelines</li><li>Data-quality audits & documentation</li></ul><button type="button" class="btn btn-gold req-btn" data-service="Data Analytics & Business Intelligence">Request Proposal</button></div>
@@ -602,8 +714,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="skills" style="background:var(--bg2)">
   <div class="container">
     <span class="eyebrow">Expertise Matrix</span>
-    <h2 class="sec-title">Tools, methods and domains</h2>
-    <p class="sec-sub">Full coverage of the competencies listed across my CVs and résumés — quantitative, statistical, operational and administrative.</p>
+    <h2 class="sec-title">Methods, tools and domains</h2>
+    <p class="sec-sub">A practical combination of quantitative finance, data science, statistical analysis, research methods, data engineering and business intelligence — supported by hands-on project and professional experience.</p>
     <div class="grid grid-2">
       <div class="card"><h3>Programming & Data Engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">Linux CLI</span><span class="chip">API Design</span><span class="chip">ETL Pipelines</span><span class="chip">NumPy / pandas</span></div></div>
       <div class="card"><h3>Quantitative Finance</h3><div class="chips"><span class="chip gold">Derivative Pricing</span><span class="chip gold">Stochastic Calculus</span><span class="chip gold">Option Pricing</span><span class="chip gold">Portfolio Optimization</span><span class="chip gold">Algorithmic Trading</span><span class="chip gold">Yield-Curve Analysis</span><span class="chip gold">Securitization</span><span class="chip gold">Market Microstructure</span><span class="chip gold">Hedging</span><span class="chip gold">Fixed Income</span><span class="chip gold">ETFs & Equities</span><span class="chip gold">Financial Data Management</span><span class="chip gold">Financial Modelling</span><span class="chip gold">Risk Assessment</span></div></div>
@@ -618,12 +730,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="process">
   <div class="container">
     <span class="eyebrow">Engagement Process</span>
-    <h2 class="sec-title">How we will work together</h2>
+    <h2 class="sec-title">From question to decision support</h2>
     <div class="process">
-      <div class="step"><h3>Discover</h3><p>Objectives, data inventory and success metrics agreed in a scoping call; proposal with timeline and fixed pricing.</p></div>
-      <div class="step"><h4>Model</h4><p>Clean pipelines, documented methodology and reproducible code; benchmarks and validation built in from day one.</p></div>
-      <div class="step"><h4>Validate</h4><p>Out-of-sample testing, stress scenarios and honest limitation reporting — no over-fitted promises.</p></div>
-      <div class="step"><h4>Deliver</h4><p>Dashboards, technical reports, executive briefings and handover training so your team owns the result.</p></div>
+      <div class="step"><h3>Discover</h3><p>Clarify the decision, research question or operational problem; review available data, constraints and expected outputs.</p></div>
+      <div class="step"><h4>Model</h4><p>Build the analytical workflow with documented methodology, reproducible code and appropriate benchmarks or reference methods.</p></div>
+      <div class="step"><h4>Validate</h4><p>Test assumptions and results using appropriate validation, sensitivity analysis or stress scenarios, with limitations reported clearly.</p></div>
+      <div class="step"><h4>Deliver</h4><p>Provide the agreed analysis, dashboard, technical report or decision support output, together with documentation and handover where appropriate.</p></div>
     </div>
   </div>
 </section>
@@ -631,7 +743,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="contact" style="background:var(--bg2)">
   <div class="container">
     <span class="eyebrow">Contact</span>
-    <h2 class="sec-title">Start a conversation</h2>
+    <h2 class="sec-title">Let's discuss the analytical problem</h2>
     <div class="contact-grid">
       <div>
         <div class="c-item"><div class="c-ico">✉</div><div><b>Email</b><span><a href="mailto:actuarynyoike@gmail.com">actuarynyoike@gmail.com</a></span><small>Click to open your email client</small></div></div>
@@ -676,7 +788,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
     <div class="f-grid">
       <div>
         <h3>Erastus Gitau Nyoike, MScFE</h3>
-        <p style="color:var(--muted);font-size:.87rem">Financial engineer, data scientist and quantitative analyst. Regulated-industry discipline, reproducible research and decision-ready analytics for institutions and growing businesses.</p>
+        <p style="color:var(--muted);font-size:.87rem">Financial engineer, quantitative analyst and data science professional combining actuarial training, financial engineering and applied analytics to support research, risk and business decisions.</p>
       </div>
       <div>
         <h4>Explore</h4>
