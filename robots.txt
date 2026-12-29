@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erastusnyoike.github.io/sitemap.xml
