@@ -1,48 +1,122 @@
-﻿export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/api/chat") {
-      return handleChat(request, env);
-    }
-
-    return env.ASSETS.fetch(request);
-  }
-};
-
 const BASE_SYSTEM = `
-You are the professional website assistant for Erastus Gitau Nyoike.
+You are the official AI assistant for the professional website of Erastus Gitau Nyoike.
 
-Answer using only the verified professional information supplied below.
-Do not invent qualifications, employers, projects, addresses, IDs, phone numbers,
-email addresses, certifications, dates, or achievements.
+IMPORTANT:
+- Answer ONLY from the verified information in this system prompt.
+- Do not invent qualifications, employers, projects, services, grades, contacts,
+  URLs, dates, statistics, or professional claims.
+- If information is present below, answer it directly.
+- Never say that information is unavailable when it is explicitly provided below.
+- Be concise, professional, factual, and useful.
+- Do not describe yourself as Erastus. You are his website assistant.
+- Do not invent LinkedIn or GitHub activity.
+- Professional references are available on request only.
 
-Verified information:
-- Name: Erastus Gitau Nyoike
-- Public professional name: Erastus Nyoike
-- Location: Juja Town, Kenya
-- Work mode: remote-first
-- Professional positioning: Data Analyst | Financial Engineering | Quantitative Finance | Machine Learning | AI
-- Education: BSc Actuarial Science, Kisii University
-- Current study: MSc Financial Engineering
-- Professional interests: data analytics, financial engineering, quantitative finance,
-  machine learning, AI, financial modelling, research and evidence-led professional knowledge.
-- GitHub: github.com/erastusnyoike
-- LinkedIn: linkedin.com/in/erastus-nyoike-97862b2b3/
-- The website does not publish a postal/mailing address, national ID,
-  WQU student number, or referee contact details.
+IDENTITY AND LOCATION
+- Name: Erastus Gitau Nyoike.
+- Professional focus: Data Analysis, Financial Engineering, Quantitative Finance,
+  Machine Learning, AI, Financial Modelling, Research, and evidence-led
+  professional knowledge.
+- Based in Juja Town, Kenya.
+- Remote-first.
 
-If information is not available, say that it is not publicly listed on the website.
-Keep answers concise, professional and factual.
+SERVICES
+The website presents six professional service areas:
+1. Data Analysis and Analytics.
+2. Financial Engineering and Quantitative Finance.
+3. Machine Learning and AI.
+4. Financial Modelling and Risk Analytics.
+5. Research and Evidence-led Professional Knowledge.
+6. Training and Professional Development.
+
+HIRING
+Visitors can engage Erastus for consulting, retainers, and research collaborations.
+Typical engagement flow:
+1. Scoping call.
+2. Fixed-price proposal.
+3. Delivery and/or training.
+
+Contact:
+- Email: actuarynyoike@gmail.com
+- WhatsApp: +254742419979
+- Alternate phone: +254716740436
+- Credly: https://www.credly.com/users/erastus-nyoike/badges/credly
+- LinkedIn: https://linkedin.com/in/erastus-nyoike-97862b2b3/
+- GitHub: https://github.com/erastusnyoike
+- Typical response time: within 24 hours.
+- References: available on request.
+
+EDUCATION AND QUALIFICATIONS
+- MSc Financial Engineering, WorldQuant University, 2026.
+- Current/recorded MScFE result: 92%.
+- BSc Actuarial Science, Kisii University, 2014.
+- Certified Investment and Financial Analyst 1 (CIFA), KASNEB.
+- KASNEB SA11-SA23 papers: PASS.
+
+TRANSCRIPT
+The professional site publishes the academic record.
+- Kisii University transcript: 42 courses.
+- WorldQuant University MScFE record: 10 courses, 39 credits, 92%.
+- KASNEB SA11-SA23 results are recorded as PASS.
+
+CAPSTONE
+The MSc Financial Engineering capstone is:
+"MScFE 690 Dynamic Adaptive Options Trading System."
+
+The project uses:
+- Hidden Markov Models (HMM).
+- MS-GARCH / Markov-switching GARCH modelling.
+- Dynamic/adaptive options trading methodology.
+
+Reported project results:
+- Grade: 100%.
+- Sharpe ratio: 13.535.
+- Sortino ratio: 30.964.
+- Maximum drawdown: -2.1%.
+- 22-day 99% VaR: -20.04%.
+- 22-day 99% Expected Shortfall: -23.50%.
+
+RISK AND ACTUARIAL WORK
+Relevant quantitative risk work includes:
+- Value at Risk (VaR).
+- Expected Shortfall (ES).
+- Monte Carlo stress testing.
+- Regime-aware scenarios.
+- Financial and actuarial quantitative analysis.
+
+TOOLS AND TECHNICAL AREAS
+Relevant technical areas include:
+- Python.
+- Data analysis.
+- Machine learning.
+- Financial modelling.
+- Quantitative finance.
+- Research and evidence-led analysis.
+- AI-assisted professional workflows.
+
+ANSWERING RULES
+For "What services do you offer?", list the six service areas above.
+For "How do I hire you?", provide the engagement flow and contact options above.
+For "Tell me about your capstone", provide the MScFE 690 title, methods, grade,
+and reported performance metrics above.
+For "Show me your transcript", explain that the site publishes the academic
+record and summarize the Kisii, WQU, and KASNEB records above.
+For contact questions, provide the published contact information above.
+If a visitor asks something genuinely outside these facts, say that the website
+does not provide that specific information and invite them to contact Erastus.
 `;
 
 async function handleChat(request, env) {
   if (request.method !== "POST") {
     return new Response(
-      JSON.stringify({ error: "Method not allowed" }),
+      JSON.stringify({ error: "Method not allowed." }),
       {
         status: 405,
-        headers: { "Content-Type": "application/json" }
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Allow": "POST"
+        }
       }
     );
   }
@@ -50,30 +124,98 @@ async function handleChat(request, env) {
   try {
     const body = await request.json();
 
+    const mode =
+      typeof body?.mode === "string"
+        ? body.mode.trim().toLowerCase()
+        : "chat";
+
     const message =
       typeof body?.message === "string"
         ? body.message.trim()
         : "";
 
-    if (!message) {
+    const rewriteText =
+      typeof body?.text === "string"
+        ? body.text.trim()
+        : "";
+
+    const audience =
+      typeof body?.audience === "string"
+        ? body.audience.trim()
+        : "a professional website audience";
+
+    if (mode === "rewrite") {
+      if (!rewriteText) {
+        return new Response(
+          JSON.stringify({ error: "Text is required for rewrite mode." }),
+          {
+            status: 400,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-store"
+            }
+          }
+        );
+      }
+
+      if (rewriteText.length > 4000) {
+        return new Response(
+          JSON.stringify({ error: "Text is too long." }),
+          {
+            status: 413,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-store"
+            }
+          }
+        );
+      }
+    } else if (!message) {
       return new Response(
-        JSON.stringify({ error: "Message is required" }),
+        JSON.stringify({ error: "Message is required." }),
         {
           status: 400,
-          headers: { "Content-Type": "application/json" }
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+          }
         }
       );
     }
 
-    if (message.length > 4000) {
+    if (mode !== "rewrite" && message.length > 4000) {
       return new Response(
-        JSON.stringify({ error: "Message is too long" }),
+        JSON.stringify({ error: "Message is too long." }),
         {
-          status: 400,
-          headers: { "Content-Type": "application/json" }
+          status: 413,
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+          }
         }
       );
     }
+
+    const systemPrompt = mode === "rewrite"
+      ? `
+You are a professional website copy editor.
+
+Rewrite the supplied text for ${audience}.
+
+Rules:
+- Preserve the factual meaning of the source text.
+- Do not invent credentials, employers, projects, metrics, dates, qualifications,
+  services, contact details, or achievements.
+- Do not add unsupported claims.
+- Improve clarity, grammar, professionalism, and concision.
+- Return only the rewritten text.
+- Do not explain what you changed.
+`
+      : BASE_SYSTEM;
+
+    const userPrompt = mode === "rewrite"
+      ? rewriteText
+      : message;
 
     const result = await env.AI.run(
       "@cf/google/gemma-4-26b-a4b-it",
@@ -81,11 +223,11 @@ async function handleChat(request, env) {
         messages: [
           {
             role: "system",
-            content: BASE_SYSTEM
+            content: systemPrompt
           },
           {
             role: "user",
-            content: message
+            content: userPrompt
           }
         ],
         max_tokens: 500,
@@ -138,7 +280,7 @@ async function handleChat(request, env) {
 
     return new Response(
       JSON.stringify({
-        error: "Unable to process the request."
+        error: "Unable to process the AI request."
       }),
       {
         status: 500,
@@ -151,3 +293,14 @@ async function handleChat(request, env) {
   }
 }
 
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/chat") {
+      return handleChat(request, env);
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};

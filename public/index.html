@@ -902,7 +902,7 @@ function llmRewrite(text,audience,cb){
     audience:audience
   })})
   .then(function(r){if(!r.ok)throw 0;return r.json();})
-  .then(function(j){cb(j.response||null);})
+  .then(function(j){cb(j.answer||null);})
   .catch(function(){cb(null);});
 }
 function regenSeo(){
