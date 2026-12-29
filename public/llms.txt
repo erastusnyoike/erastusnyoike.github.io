@@ -5,6 +5,7 @@ Erastus Nyoike (Erastus Gitau Nyoike) is a Kenya-based Financial Engineer, Data 
 
 ## Education
 - MSc Financial Engineering (Master of Science in Financial Engineering), WorldQuant University, 2026, 92%, 39 credits (39 semester credits).
+- MScFE capstone: "Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100", MScFE 690, grade 100%.
 - Bachelor of Actuarial Science, Kisii University, 2014, Second Class Honours (Upper Division).
 
 ## Verified credentials
