@@ -1,4 +1,5 @@
 # Erastus Gitau Nyoike — Professional Knowledge
+Canonical site: https://erastusnyoike.github.io/
 
 ## Identity
 Erastus Nyoike (Erastus Gitau Nyoike) is a Kenya-based Financial Engineer, Data Scientist and Quantitative Analyst in Juja Town, Kenya, working remote-first with clients globally.
