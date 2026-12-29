@@ -1,10 +1,10 @@
 # Erastus Gitau Nyoike — Professional Knowledge
 
 ## Identity
-Erastus Gitau Nyoike is a Kenya-based financial engineer, data scientist and quantitative analyst in Juja Town, Kenya, working remote-first with clients globally.
+Erastus Nyoike (Erastus Gitau Nyoike) is a Kenya-based Financial Engineer, Data Scientist and Quantitative Analyst in Juja Town, Kenya, working remote-first with clients globally.
 
 ## Education
-- Master of Science in Financial Engineering, WorldQuant University, 2026, 92%, 39 semester credits.
+- MSc Financial Engineering (Master of Science in Financial Engineering), WorldQuant University, 2026, 92%, 39 credits (39 semester credits).
 - Bachelor of Actuarial Science, Kisii University, 2014, Second Class Honours (Upper Division).
 
 ## Verified credentials
@@ -15,6 +15,7 @@ Erastus Gitau Nyoike is a Kenya-based financial engineer, data scientist and qua
 - CSIA Part One / subsequently known as CIFA, KASNEB, 2012.
 
 ## Services
+Quantitative Finance and Financial Engineering.
 - Quantitative Research & Financial Modelling
 - Data Analytics & Business Intelligence
 - Machine Learning & AI Solutions

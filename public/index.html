@@ -17,11 +17,8 @@
     Chat assistant answers updated to quote the same live links.
   Everything else retained from audited v1.4 (full transcript tables, KASNEB
   papers, 9 project cards, capstone metrics, 6 services, 6 skills cards,
-  references on-request policy, CMS agent, chat assistant, SEO/AI blocks).
-
   FREE DEPLOYMENT: GitHub Pages (repo > index.html > Settings > Pages) or
   Cloudflare Pages (Connect Git > build: empty > output: /).
-  CMS AGENT: Ctrl+Shift+A or footer button Â· local content editor for drafting/exporting changes.
   SECURITY: live Workers AI credentials are NOT exposed to browser/localStorage; the
   deployed site uses a same-origin Pages Function and Cloudflare AI binding.
 ================================================================================
@@ -71,7 +68,7 @@
 <script type="application/json" id="profile-graph">
 {"identity":{"name":"Erastus Gitau Nyoike","email":"actuarynyoike@gmail.com","email_link":"mailto:actuarynyoike@gmail.com","whatsapp":"https://wa.me/254742419979","phone":"+254 742 419 979","alt_phone":"+254 716 740 436","alt_phone_link":"tel:+254716740436","credly":"https://www.credly.com/users/erastus-nyoike/badges/credly","location":"Juja, Kenya","url":"https://erastusnyoike.github.io/","linkedin":"available via site settings when enabled by owner"},
 "education":[{"degree":"MSc Financial Engineering","institution":"WorldQuant University","year":2026,"score":"92%","credits":39},{"degree":"BSc Actuarial Science (2nd Class Upper)","institution":"Kisii University","year":2014}],
-"certifications":["MScFE (WQU, 2026)","Foundations of Financial Engineering (WQU, 2025, 94%)","Applied Data Science Lab (WQU, 2024)","Excel for Data & Analytics (Chegg, 2024)","Data Analytics & Visualization Job Simulation (Accenture/Forage, 2024)","CSIA/CIFA Part 1 (KASNEB, 2012, Reg ISP/2288)"],
+"certifications":["MScFE (WQU, 2026)","Foundations of Financial Engineering (WQU, 2025, 94%)","Applied Data Science Lab (WQU, 2024)","Excel for Data & Analytics (Chegg, 2024)","Data Analytics & Visualization Job Simulation (Accenture/Forage, 2024)","CSIA/CIFA Part 1 (KASNEB, 2012)"],
 "references_policy":"Professional references are not published on this website; they are provided on request via the contact form or email.",
 "cv_skills_coverage":{"statistics":["Descriptive statistics","Hypothesis testing","Regression & time-series analysis","Sampling & sample-size calculation","Hierarchical modelling","Tabulation & statistical indices","Official statistics dissemination & national statistical standards"],"data_collection":["Questionnaire & instrument design","Representative sample surveys","Interviews & focus groups","Remote data collection platforms","Data editing, cleaning & tabulation","Secure data handling"],"software":["Python","R","SQL","MongoDB","SQLite","Linux CLI","API design","ETL pipelines","SPSS","SAS","Minitab","Excel","Google Sheets","Power BI","Tableau","Plotly Dash","MS Word","Outlook"],"finance_ops":["Financial modelling","Risk assessment","Portfolio management","Procurement & payment tracking","Ledger maintenance","Records & office operations","Compliance & accountability policies"],"delivery":["Project management","Technical reports","Research designs","Pre-analysis plans","Client presentations","Executive storytelling","Stakeholder communication & coordination"]},
 "transcript":{"kisii_year1":{"avg":"74.14%"},"kisii_year2":{"avg":"66.86% (cum 70.50%)"},"kisii_year3":{"avg":"66.29% (cum 69.10%)"},"kisii_year4":"Degree conferred 19/12/2014 confirms completion.","wqu_total":"39 credits, 92%"},
@@ -230,8 +227,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 .f-grid ul{list-style:none;display:grid;gap:8px}
 .f-grid a,.f-grid li{color:var(--muted);font-size:.87rem}
 .f-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.8rem}
-.agent-link{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:.78rem}
-.agent-link:hover{color:var(--gold2);border-color:var(--gold)}
+
 @media(max-width:900px){.f-grid{grid-template-columns:1fr}}
 
 .chat-fab{position:fixed;right:22px;bottom:22px;z-index:950;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 30px rgba(217,164,65,.4);display:grid;place-items:center;font-size:1.5rem;transition:transform .2s}
@@ -281,7 +277,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
   <div class="container nav-inner">
     <a class="brand" href="#top" aria-label="Home">
       <span class="brand-mark">EN</span>
-      <span data-cms="brand.name">Erastus G. Nyoike<small data-cms="brand.cred">MScFE Â· FINANCIAL ENGINEER</small></span>
+      <span>Erastus G. Nyoike<small>MScFE Â· FINANCIAL ENGINEER</small></span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links" id="navLinks">
@@ -303,18 +299,18 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <span class="hero-role" data-cms="hero.role">Financial Engineer Â· Data Scientist Â· Quantitative Analyst</span>
-      <h1 data-cms="hero.title">Turning complex data into <em>decisive financial advantage</em>.</h1>
-      <p class="hero-tag" data-cms="hero.tagline">I help institutions, researchers and growing businesses price risk, forecast markets and operationalise data â€” combining actuarial rigour, machine learning and eight-plus years of hands-on analytics delivery.</p>
+      <span class="hero-role">Financial Engineer Â· Data Scientist Â· Quantitative Analyst</span>
+      <h1>Turning complex data into <em>decisive financial advantage</em>.</h1>
+      <p class="hero-tag">I help institutions, researchers and growing businesses price risk, forecast markets and operationalise data â€” combining actuarial rigour, machine learning and eight-plus years of hands-on analytics delivery.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#services">Explore Services</a>
         <a class="btn btn-ghost" href="#transcript">View Full Transcript</a>
       </div>
       <div class="hero-stats" id="heroStats">
-        <div class="stat"><b data-cms="stat1.v">92%</b><span data-cms="stat1.l">MScFE Average</span></div>
-        <div class="stat"><b data-cms="stat2.v">8+</b><span data-cms="stat2.l">Years in Analytics</span></div>
-        <div class="stat"><b data-cms="stat3.v">39</b><span data-cms="stat3.l">Graduate Credits</span></div>
-        <div class="stat"><b data-cms="stat4.v">100%</b><span data-cms="stat4.l">Capstone Score</span></div>
+        <div class="stat"><b>92%</b><span>MScFE Average</span></div>
+        <div class="stat"><b>8+</b><span>Years in Analytics</span></div>
+        <div class="stat"><b>39</b><span>Graduate Credits</span></div>
+        <div class="stat"><b>100%</b><span>Capstone Score</span></div>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -364,7 +360,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 <section id="about">
   <div class="container">
     <span class="eyebrow">Professional Profile</span>
-    <h2 class="sec-title" data-cms="about.title">A quantitative partner, not just an analyst</h2>
+    <h2 class="sec-title">A quantitative partner, not just an analyst</h2>
     <div class="about-grid">
       <div class="about-visual" aria-hidden="true">
         <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg">
@@ -382,14 +378,14 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
         </svg>
       </div>
       <div>
-        <p style="color:var(--muted)" data-cms="about.p1">I am Erastus Gitau Nyoike â€” a financial engineer and data scientist based in Juja, Kenya, serving clients across Africa and globally. My practice sits at the intersection of actuarial science, quantitative finance and modern machine learning: I design models that price, hedge and forecast; I build data pipelines and dashboards that make evidence visible; and I translate every result into language decision-makers can act on.</p>
-        <p style="color:var(--muted);margin-top:14px" data-cms="about.p2">With a Master of Science in Financial Engineering (WorldQuant University, 92% average), a BSc in Actuarial Science (Second Class Honours, Upper Division) and KASNEB securities-analyst certification, I bring regulated-industry discipline to every engagement â€” documented methodology, reproducible code, and honest limitation reporting.</p>
+        <p style="color:var(--muted)">I am Erastus Gitau Nyoike â€” a financial engineer and data scientist based in Juja, Kenya, serving clients across Africa and globally. My practice sits at the intersection of actuarial science, quantitative finance and modern machine learning: I design models that price, hedge and forecast; I build data pipelines and dashboards that make evidence visible; and I translate every result into language decision-makers can act on.</p>
+        <p style="color:var(--muted);margin-top:14px">With a Master of Science in Financial Engineering (WorldQuant University, 92% average), a BSc in Actuarial Science (Second Class Honours, Upper Division) and KASNEB securities-analyst certification, I bring regulated-industry discipline to every engagement â€” documented methodology, reproducible code, and honest limitation reporting.</p>
         <ul class="about-list">
-          <li data-cms="about.h1">Graduate-level quantitative modelling: stochastic calculus, econometrics, derivative pricing, Monte Carlo.</li>
-          <li data-cms="about.h2">End-to-end data engineering: APIs, SQL/NoSQL, ETL pipelines, reproducible Python workflows.</li>
-          <li data-cms="about.h3">Decision-ready communication: dashboards, technical reports and executive summaries.</li>
-          <li data-cms="about.h4">Field-proven data operations: national-scale biometric surveys, banking sales analytics, freelance consulting since 2017.</li>
-          <li data-cms="about.h5">Operations & governance backbone: records management, procurement and payment tracking, compliance reporting and stakeholder coordination honed across banking, government and community treasury roles.</li>
+          <li>Graduate-level quantitative modelling: stochastic calculus, econometrics, derivative pricing, Monte Carlo.</li>
+          <li>End-to-end data engineering: APIs, SQL/NoSQL, ETL pipelines, reproducible Python workflows.</li>
+          <li>Decision-ready communication: dashboards, technical reports and executive summaries.</li>
+          <li>Field-proven data operations: national-scale biometric surveys, banking sales analytics, freelance consulting since 2017.</li>
+          <li>Operations & governance backbone: records management, procurement and payment tracking, compliance reporting and stakeholder coordination honed across banking, government and community treasury roles.</li>
         </ul>
       </div>
     </div>
@@ -410,8 +406,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
           <div class="tl-item"><span class="when">Sep 2024</span><h4>Applied Data Science Lab â€” WQU</h4><p>Eight end-to-end ML projects, all graded â‰¥90% (Python, SQL, MongoDB, APIs, Plotly Dash).</p></div>
           <div class="tl-item"><span class="when">Sep 2024</span><h4>Excel for Data & Analytics â€” Chegg Skills for Students</h4><p>Certificate of completion signed by Jas Singh, Vice President, Chegg.</p></div>
           <div class="tl-item"><span class="when">Jul 2024</span><h4>Data Analytics & Visualization Job Simulation â€” Accenture / Forage</h4><p>Project understanding, data cleaning & modelling, visualisation & storytelling, client presentation across 7 datasets.</p></div>
-          <div class="tl-item"><span class="when">Jun 2012</span><h4>Certified Securities & Investment Analyst (CSIA/CIFA) Part One â€” KASNEB</h4><p>Passed all prescribed papers (SA11â€“SA23); registration ISP/2288.</p></div>
-          <div class="tl-item"><span class="when">2010 â€“ 2014</span><h4>BSc in Actuarial Science â€” Kisii University</h4><p>Second Class Honours, Upper Division Â· Faculty of Commerce Â· Admission CB16/10023/10 Â· 42 courses across Years 1â€“4.</p></div>
+          <div class="tl-item"><span class="when">Jun 2012</span><h4>Certified Securities & Investment Analyst (CSIA/CIFA) Part One â€” KASNEB</h4><p>Passed all prescribed papers (SA11â€“SA23).</p></div>
+          <div class="tl-item"><span class="when">2010 â€“ 2014</span><h4>BSc in Actuarial Science â€” Kisii University</h4><p>Second Class Honours, Upper Division Â· Faculty of Commerce Â· 42 courses across Years 1â€“4.</p></div>
         </div>
       </div>
       <div>
@@ -541,7 +537,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">Registration ISP/2288. Note: KASNEB renamed CSIA to CIFA (Certified Investment and Financial Analysts) in the 2015 syllabus revision â€” this credential is the recognised precursor.</p>
+      <p class="tbl-note">Note: KASNEB renamed CSIA to CIFA (Certified Investment and Financial Analysts) in the 2015 syllabus revision â€” this credential is the recognised precursor.</p>
     </div>
   </div>
 </section>
@@ -552,9 +548,9 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
     <h2 class="sec-title">Selected engagements and research</h2>
     <div class="capstone" style="margin-bottom:34px">
       <span class="tag" style="position:static;display:inline-block;margin-bottom:12px">Flagship Research Â· MScFE 690 Â· Grade 100%</span>
-      <h3 style="font-size:1.5rem" data-cms="cap.title">Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100</h3>
+      <h3 style="font-size:1.5rem">Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100</h3>
       <p class="cap-meta">Group 17850 Â· Erastus Gitau Nyoike & Given Phazamisa Mashele Â· Instructor: Professor Tiberiu Stoica Â· Submitted 23 Nov 2026 Â· Presented Nov 2026</p>
-      <p style="color:var(--muted);margin-top:10px" data-cms="cap.desc">Regime-aware trading system coupling a 3-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1) to adapt NDX option exposure across Bull, Normal and Bear regimes. Trained Jan 2015â€“Sep 2024 (~2,390 days); walk-forward out-of-sample Oct 2024â€“Sep 2026 (~500 days) with 2 bps costs + 1 bp slippage; 1,000-path Monte Carlo stress testing with Student-t(8) shocks.</p>
+      <p style="color:var(--muted);margin-top:10px">Regime-aware trading system coupling a 3-state Gaussian Hidden Markov Model with Markov-Switching GARCH(1,1) to adapt NDX option exposure across Bull, Normal and Bear regimes. Trained Jan 2015â€“Sep 2024 (~2,390 days); walk-forward out-of-sample Oct 2024â€“Sep 2026 (~500 days) with 2 bps costs + 1 bp slippage; 1,000-path Monte Carlo stress testing with Student-t(8) shocks.</p>
       <div class="cap-metrics">
         <div class="metric"><b>13.54</b><span>Sharpe (OOS)</span></div>
         <div class="metric"><b>30.96</b><span>Sortino (OOS)</span></div>
@@ -644,8 +640,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
         <div class="c-item"><div class="c-ico">ðŸ“</div><div><b>Location</b><span>Juja Town, Kenya Â· Serving clients worldwide (remote-first)</span></div></div>
         <div class="c-item"><div class="c-ico">ðŸ•’</div><div><b>Response Time</b><span>Within 24 hours, Monday â€“ Saturday</span></div></div>
         <div class="c-item"><div class="c-ico">ðŸ”—</div><div><b>Verification & References</b>
-          <span>Credly badge: <a href="https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181" target="_blank" rel="noopener">Foundations of Financial Engineering</a> Â· KASNEB Reg. ISP/2288 Â· Kisii Admission CB16/10023/10</span>
-          <small>Professional references, official transcripts and diploma are provided on request via the contact form. Capstone code: Google Drive repository (linked in Work section). Accenture/Forage verification codes: Enrolment tSgKau3RZ64iCGrSj Â· User SpFXn7J64Ejtg m3Jc.</small>
+          <span>Credly badge: <a href="https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181" target="_blank" rel="noopener">Foundations of Financial Engineering</a></span>
+          <small>Professional references, official transcripts and diploma are provided on request via the contact form. Capstone code: Google Drive repository (linked in Work section). Accenture/Forage participation is verifiable from the listed credential.</small>
         </div></div>
       </div>
       <form class="cf" id="contactForm">
@@ -702,7 +698,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 26p
 </footer>
 
 <div id="ai-summary" class="sr-only">
-Erastus Gitau Nyoike is a Kenya-based financial engineer, data scientist and quantitative analyst. He holds an MSc in Financial Engineering from WorldQuant University (conferred 15 December 2026, cumulative average 92%, 39 credits, capstone 100%) and a BSc in Actuarial Science from Kisii University (Second Class Honours, Upper Division, 2014, admission CB16/10023/10), plus KASNEB CSIA/CIFA Part One (2012, registration ISP/2288), WQU Foundations of Financial Engineering (2025, 94%), WQU Applied Data Science Lab (2024), Chegg Excel for Data & Analytics (2024) and the Accenture/Forage Data Analytics Job Simulation (2024). This page publishes his full course-by-course transcript (42 Kisii courses with yearly averages 74.14%, 66.86%, 66.29%; 10 WQU courses totalling 39 credits at 92%), KASNEB paper results (SA11â€“SA23), eight applied data-science projects, capstone research metrics (Sharpe 13.535, Sortino 30.964, MaxDD âˆ’2.1%, 18.53% regime-timing alpha, 22-day 99% VaR âˆ’20.04%, ES âˆ’23.50%) and six service lines. His skill set matches his CVs: descriptive statistics, regression and time-series analysis, sampling and sample-size calculation, hierarchical modelling, tabulation and official-statistics dissemination under national statistical standards, questionnaire and instrument design, interviews, focus groups, remote data collection, secure data handling, Python, R, SQL, MongoDB, SQLite, Linux CLI, API design, ETL, SPSS, SAS, Minitab, Excel, Google Sheets, Power BI, Tableau, Plotly Dash, MS Word and Outlook, plus procurement and payment tracking, ledger maintenance, records and office operations, compliance policies and stakeholder coordination. Professional references are not published and are provided on request. Live contact links: email mailto:actuarynyoike@gmail.com; WhatsApp https://wa.me/254742419979; alternate phone tel:+254716740436; Credly https://www.credly.com/users/erastus-nyoike/badges/credly. Based in Juja Town, Kenya (remote-first).
+Erastus Gitau Nyoike is a Kenya-based financial engineer, data scientist and quantitative analyst. He holds an MSc in Financial Engineering from WorldQuant University (conferred 15 December 2026, cumulative average 92%, 39 credits, capstone 100%) and a BSc in Actuarial Science from Kisii University (Second Class Honours, Upper Division, 2014), plus KASNEB CSIA/CIFA Part One (2012), WQU Foundations of Financial Engineering (2025, 94%), WQU Applied Data Science Lab (2024), Chegg Excel for Data & Analytics (2024) and the Accenture/Forage Data Analytics Job Simulation (2024). This page publishes his full course-by-course transcript (42 Kisii courses with yearly averages 74.14%, 66.86%, 66.29%; 10 WQU courses totalling 39 credits at 92%), KASNEB paper results (SA11â€“SA23), eight applied data-science projects, capstone research metrics (Sharpe 13.535, Sortino 30.964, MaxDD âˆ’2.1%, 18.53% regime-timing alpha, 22-day 99% VaR âˆ’20.04%, ES âˆ’23.50%) and six service lines. His skill set matches his CVs: descriptive statistics, regression and time-series analysis, sampling and sample-size calculation, hierarchical modelling, tabulation and official-statistics dissemination under national statistical standards, questionnaire and instrument design, interviews, focus groups, remote data collection, secure data handling, Python, R, SQL, MongoDB, SQLite, Linux CLI, API design, ETL, SPSS, SAS, Minitab, Excel, Google Sheets, Power BI, Tableau, Plotly Dash, MS Word and Outlook, plus procurement and payment tracking, ledger maintenance, records and office operations, compliance policies and stakeholder coordination. Professional references are not published and are provided on request. Live contact links: email mailto:actuarynyoike@gmail.com; WhatsApp https://wa.me/254742419979; alternate phone tel:+254716740436; Credly https://www.credly.com/users/erastus-nyoike/badges/credly. Based in Juja Town, Kenya (remote-first).
 </div>
 
 <button class="chat-fab" id="chatFab" aria-label="Open AI assistant">ðŸ’¬</button>
@@ -776,7 +772,7 @@ var KB=[
  {k:['referee','reference','recommendation','referees','contact person'],a:function(){return 'For privacy, referee names and contacts are not published on this website. Professional references (academic, professional and community) are available on request â€” please send a short note through the contact form or email actuarynyoike@gmail.com and Erastus will share referee details directly with you.';}},
  {k:['procurement','records','administration','office','ledger','payment'],a:function(){return 'Beyond analytics, Erastus handles financial operations and administration: procurement and payment tracking, ledger maintenance, records and office operations, data entry and database systems, compliance and accountability policies, and stakeholder communication â€” experience built at Commercial Bank of Africa, Amica Sacco, NIIMS and as church treasurer (2020â€“2023).'}},
  {k:['capstone','research','thesis','project mscfe 690','regime'],a:function(){return 'My capstone (MScFE 690, Group 17850 with Given Phazamisa Mashele, Prof. Tiberiu Stoica, 23/11/2026, graded 100%) built a Dynamic Adaptive Options Trading System for NASDAQ-100 options: 3-state Gaussian HMM + MS-GARCH(1,1). OOS Oct 2024â€“Sep 2026 with costs: Sharpe 13.535, Sortino 30.964, MaxDD âˆ’2.1%, CAGR 10.9%; 18.53% of P&L from regime anticipation; 98.2% regime persistence; 22-day 99% VaR âˆ’20.04%, ES âˆ’23.50%; seed sensitivity 19.68â€“32.67 disclosed. Simulation-based, not live alpha. Source code repository linked on the page.';}},
- {k:['qualif','education','degree','certificate','certif','background','study','credly','badge'],a:function(){return 'Academic background:\nâ€¢ MSc Financial Engineering â€” WorldQuant University (Dec 2026, 92%, 39 credits)\nâ€¢ Foundations of Financial Engineering â€” WQU (Feb 2025, 94%)\nâ€¢ Applied Data Science Lab â€” WQU (Sep 2024, 8 ML projects â‰¥90%)\nâ€¢ Excel for Data & Analytics â€” Chegg (Sep 2024)\nâ€¢ BSc Actuarial Science â€” Kisii University (2014, Second Class Upper)\nâ€¢ CSIA/CIFA Part One â€” KASNEB (2012, Reg ISP/2288)\nâ€¢ Accenture Data Analytics Job Simulation (Forage, Jul 2024).\nAll WQU badges are publicly verifiable on Credly: https://www.credly.com/users/erastus-nyoike/badges/credly'}},
+ {k:['qualif','education','degree','certificate','certif','background','study','credly','badge'],a:function(){return 'Academic background:\nâ€¢ MSc Financial Engineering â€” WorldQuant University (Dec 2026, 92%, 39 credits)\nâ€¢ Foundations of Financial Engineering â€” WQU (Feb 2025, 94%)\nâ€¢ Applied Data Science Lab â€” WQU (Sep 2024, 8 ML projects â‰¥90%)\nâ€¢ Excel for Data & Analytics â€” Chegg (Sep 2024)\nâ€¢ BSc Actuarial Science â€” Kisii University (2014, Second Class Upper)\nâ€¢ CSIA/CIFA Part One â€” KASNEB (2012)\nâ€¢ Accenture Data Analytics Job Simulation (Forage, Jul 2024).\nAll WQU badges are publicly verifiable on Credly: https://www.credly.com/users/erastus-nyoike/badges/credly'}},
  {k:['hire','engage','contact','email','phone','rate','cost','availability','available','whatsapp','address'],a:function(){return 'Engage me via the contact form (opens your email pre-addressed) or through the live links on this page:\nâ€¢ Email: actuarynyoike@gmail.com (clickable mailto link)\nâ€¢ WhatsApp: https://wa.me/254742419979 (click to chat)\nâ€¢ Alternate phone: +254 716 740 436 (click to call)\nâ€¢ Credly badges: https://www.credly.com/users/erastus-nyoike/badges/credly\nI am available for consulting, retainers and research collaborations. Flow: scoping call â†’ fixed-price proposal â†’ delivery with handover training. Stats: '+liveStats()+'.'}},
  {k:['experience','work history','job','employed','freelance'],a:function(){return 'Professional experience: Data Analytics Freelancer, Essayshark.com (2017â€“present, client scoping & concurrent delivery); Huduma Number Registration Clerk, NIIMS Government of Kenya (Aprâ€“Jun 2019, citizen guidance & supervisor coordination); Contract Sales Staff, Commercial Bank of Africa (2016â€“17, needs-based product recommendations); Mathematics & Business Teacher, Kiiri Secondary School (2014â€“15, individualised support); Actuarial Intern, Amica Sacco (2014, procurement & product sales support); Treasurer, A.I.C. Kandara Christian Education (2020â€“23).'}},
  {k:['tool','software','language','python','stack','technology','descriptive','tabulation'],a:function(){return 'Core stack: Python (pandas, NumPy, hmmlearn, arch, scikit-learn, Plotly Dash), R, SQL, MongoDB, SQLite, Linux CLI, API design; visualisation with Power BI, Tableau, Excel; statistical suites SPSS, SAS, Minitab; productivity MS Word/Outlook/Google Sheets; survey and research-design tooling including questionnaires, sampling, tabulation and official-statistics dissemination.';}},
