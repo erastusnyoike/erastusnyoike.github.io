@@ -75,13 +75,8 @@ async function handleChat(request, env) {
       );
     }
 
-    const prompt = `${BASE_SYSTEM}
-
-Visitor question:
-${message}`;
-
     const result = await env.AI.run(
-      "@cf/meta/llama-3.1-8b-instruct",
+      "@cf/google/gemma-4-26b-a4b-it",
       {
         messages: [
           {
@@ -93,18 +88,42 @@ ${message}`;
             content: message
           }
         ],
-        max_tokens: 500
+        max_tokens: 500,
+        chat_template_kwargs: {
+          enable_thinking: false
+        }
       }
     );
 
     const responseText =
-      result?.response ||
-      result?.result?.response ||
-      "I’m unable to answer that right now.";
+      typeof result?.choices?.[0]?.message?.content === "string"
+        ? result.choices[0].message.content
+        : typeof result?.response === "string"
+          ? result.response
+          : typeof result?.result?.response === "string"
+            ? result.result.response
+            : typeof result?.text === "string"
+              ? result.text
+              : "";
+
+    if (!responseText.trim()) {
+      return new Response(
+        JSON.stringify({
+          error: "AI returned an empty response."
+        }),
+        {
+          status: 502,
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+          }
+        }
+      );
+    }
 
     return new Response(
       JSON.stringify({
-        answer: responseText
+        answer: responseText.trim()
       }),
       {
         status: 200,
@@ -115,6 +134,8 @@ ${message}`;
       }
     );
   } catch (error) {
+    console.error("Chat API error:", error);
+
     return new Response(
       JSON.stringify({
         error: "Unable to process the request."
@@ -129,3 +150,4 @@ ${message}`;
     );
   }
 }
+
