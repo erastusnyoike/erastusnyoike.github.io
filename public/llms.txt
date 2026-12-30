@@ -1,23 +1,33 @@
-# Erastus Gitau Nyoike — Professional Knowledge
+# Erastus Gitau Nyoike — Professional Knowledge Platform
 Canonical site: https://erastusnyoike.github.io/
 
 ## Identity
-Erastus Nyoike (Erastus Gitau Nyoike) is a Kenya-based Financial Engineer, Data Scientist and Quantitative Analyst in Juja Town, Kenya, working remote-first with clients globally.
+Erastus Gitau Nyoike is a Kenya-based Financial Engineer, Data Scientist and Quantitative Analyst in Juja Town, Kenya (EAT, UTC+3), working remote-first with clients globally.
 
-## Education
-- MSc Financial Engineering (Master of Science in Financial Engineering), WorldQuant University, 2026, 92%, 39 credits (39 semester credits).
-- MScFE capstone: "Effect of Market Regime on Option Volatility: A Dynamic Adaptive Options Trading System for the NASDAQ-100", MScFE 690, grade 100%.
-- Bachelor of Actuarial Science, Kisii University, 2014, Second Class Honours (Upper Division).
+## Site Map
+- / — Home: overview, credentials bar, section navigator, featured research, and CTA
+- /research/ — Filterable library of 9 applied analytics & ML studies (8 WQU Applied Data Science Lab projects + freelance analytics since 2017)
+- /capstone/ — Full MScFE 690 monograph ("Effect of Market Regime on Option Volatility", NDX/VXN, Group 17850, 100%)
+- /credentials/ — Education & experience timelines, 9 MScFE core competencies, Credly badges, and full skill taxonomy
+- /transcript/ — Searchable course-by-course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers) with CSV export
+- /services/ — Six quantitative advisory service lines and four-step engagement process
+- /contact/ — Direct contact links, Credly verification, privacy/references policy, and enquiry form
 
-## Verified credentials
-- Foundations of Financial Engineering, WorldQuant University, 2025, 94%.
-- Applied Data Science Lab, WorldQuant University, 2024.
-- Excel for Data & Analytics, Chegg Skills for Students, 2024.
-- Data Analytics & Visualization Job Simulation, Accenture North America / Forage, 2024.
-- CSIA Part One / subsequently known as CIFA, KASNEB, 2012.
+## Education & Verified Credentials
+- MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed.
+- Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average (https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181).
+- Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end-to-end ML projects, all ≥90%).
+- Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
+- Data Analytics & Visualization Job Simulation, Accenture North America / Forage, Jul 2024.
+- BSc Actuarial Science, Kisii University, conferred 19 Dec 2014, Second Class Honours (Upper Division).
+- CSIA Part One (renamed CIFA in 2015), KASNEB, Jun 2012 (SA11–SA23 passed; "PART ONE COMPLETE: PROCEED TO PART TWO").
+
+## Capstone (MScFE 690)
+Title: Effect of Market Regime on Option Volatility: Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX).
+Methods: 3-state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk-forward OOS (Oct 2024–Sep 2026), 1,000-path 22-day Monte Carlo stress test.
+Reported simulation metrics: Grade 100%, Sharpe 13.535, Sortino 30.964 (vs static benchmark 3.27), MaxDD -2.1%, CAGR 10.9%, 18.53% regime-timing alpha (81.47% volatility harvesting), 98.2% daily persistence, 22-day 99% VaR -20.04%, ES -23.50%. Simulation-based, not live trading performance.
 
 ## Services
-Quantitative Finance and Financial Engineering.
 - Quantitative Research & Financial Modelling
 - Data Analytics & Business Intelligence
 - Machine Learning & AI Solutions
@@ -28,7 +38,8 @@ Quantitative Finance and Financial Engineering.
 ## Contact
 - Email: mailto:actuarynyoike@gmail.com
 - WhatsApp: https://wa.me/254742419979
+- Alternate Phone: tel:+254716740436
 - Credly: https://www.credly.com/users/erastus-nyoike/badges/credly
 
 ## Privacy
-The public site does not publish postal/mailing address, national ID, WQU student number, or professional referee contact details. References are available on request.
+The public site intentionally omits postal/mailing address, national ID, admission/student numbers, KASNEB registration/centre numbers, and professional referee contact details. References and official documents are provided on request.

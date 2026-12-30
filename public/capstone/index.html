@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 690 Capstone Monograph | Erastus Gitau Nyoike</title>
+<meta name="description" content="Effect of Market Regime on Option Volatility: Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX). MScFE 690 Capstone by Group 17850, graded 100%.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Effect of Market Regime on Option Volatility — MScFE 690 Capstone">
+<meta property="og:description" content="3-state Gaussian HMM + MS-GARCH(1,1) dynamic options trading system for NASDAQ-100. Graded 100% (Excellent).">
+<meta property="og:url" content="https://erastusnyoike.github.io/capstone/">
+<meta property="og:image" content="https://erastusnyoike.github.io/og-image.png">
+<link rel="canonical" href="https://erastusnyoike.github.io/capstone/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0f1e'/><text x='32' y='42' font-size='28' font-family='Georgia' fill='%23d9a441' text-anchor='middle'>EN</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/manrope@latest/index.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Effect of Market Regime on Option Volatility: Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX)","author":[{"@type":"Person","name":"Erastus Gitau Nyoike"},{"@type":"Person","name":"Given Phazamisa Mashele"}],"datePublished":"2026-11-23","publisher":{"@type":"CollegeOrUniversity","name":"WorldQuant University"},"description":"MScFE 690 Capstone (Group 17850, graded 100%): 3-state Gaussian HMM and MS-GARCH(1,1) adaptive options framework evaluated walk-forward on NDX/VXN."}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">EN</span><span>Erastus G. Nyoike<small>MScFE · FINANCIAL ENGINEER</small></span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/capstone/">Capstone</a></li>
+        <li><a href="/credentials/">Credentials</a></li>
+        <li><a href="/transcript/">Transcript</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a class="btn btn-gold" href="/contact/">Hire Me</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="hamb" id="hambBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/research/">Research</a><span>/</span><span>MScFE 690 Capstone</span></div>
+    <span class="eyebrow">WorldQuant University · MScFE 690 · Grade 100%</span>
+    <h1>Effect of Market Regime on Option Volatility</h1>
+    <p class="lead">Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX) using Hidden Markov Models, Markov-Switching GARCH(1,1), causal filtering, and Monte Carlo stress testing.</p>
+    <div class="page-meta">
+      <span><strong>Team:</strong> Group 17850 — Erastus Gitau Nyoike &amp; Given Phazamisa Mashele</span>
+      <span><strong>Instructor:</strong> Professor Tiberiu Stoica</span>
+      <span><strong>Date:</strong> November 2026</span>
+      <span><strong>Result:</strong> 100% (Excellent)</span>
+    </div>
+    <div class="page-hero-actions">
+      <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1aImUAA7RJpzCJMmQ-R_X_uMXDGH39267?usp=sharing" target="_blank" rel="noopener">View Source Code Repository</a>
+      <a class="btn btn-ghost" href="/research/">All Research Projects</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cap-metrics" style="margin-top:0">
+      <div class="metric"><b>13.535</b><span>Sharpe · OOS</span></div>
+      <div class="metric"><b>30.964</b><span>Sortino · OOS</span></div>
+      <div class="metric"><b>3.27</b><span>Static Sortino</span></div>
+      <div class="metric"><b>−2.1%</b><span>Max Drawdown</span></div>
+      <div class="metric"><b>10.9%</b><span>CAGR (OOS)</span></div>
+      <div class="metric"><b>18.53%</b><span>Regime Alpha</span></div>
+      <div class="metric"><b>98.2%</b><span>Persistence</span></div>
+      <div class="metric"><b>−20.04%</b><span>22d 99% VaR</span></div>
+      <div class="metric"><b>−23.50%</b><span>99% ES</span></div>
+    </div>
+
+    <div class="sidebar-layout mt-3">
+      <article class="prose">
+        <h2>1. Problem Statement &amp; Objective</h2>
+        <p>Traditional option pricing frameworks (such as Black-Scholes) and static short-volatility strategies rely on stationarity assumptions. During abrupt market regime shifts — including March 2020 and the 2022 inflation shock — static volatility harvesting suffers severe drawdowns.</p>
+        <p>The objective of this capstone was to construct a <strong>Dynamic Adaptive Options Trading System</strong> capable of detecting latent market regimes (Bull, Normal, Bear) in real time without look-ahead bias, shifting exposure systematically to harvest baseline premium while mitigating downside tail risk.</p>
+
+        <h2>2. Methodology &amp; Technology Stack</h2>
+        <ul>
+          <li><strong>Dataset:</strong> NASDAQ-100 (NDX) and VXN implied volatility index spanning January 2015 – September 2026, sourced via <code>yfinance</code>.</li>
+          <li><strong>Feature Engineering:</strong> Log returns, 20-day realized volatility, and Mahalanobis turbulence index for regime separation.</li>
+          <li><strong>Regime Detection:</strong> Three-state Gaussian Hidden Markov Model (<code>hmmlearn</code>) paired with a Markov-Switching GARCH(1,1) model with Student-t innovations (<code>arch</code>) to capture volatility clustering and fat tails.</li>
+          <li><strong>Trading Logic:</strong> Strictly causal filtered probabilities govern dynamic allocation between Short Iron Condors (Bull and Normal regimes) and Long Gamma / Long VXN hedges (Bear regime).</li>
+          <li><strong>Validation Protocol:</strong> Walk-forward out-of-sample testing (October 2024 – September 2026) incorporating transaction costs, paired with 1,000-path Monte Carlo stress testing over a 22-day horizon.</li>
+        </ul>
+
+        <h2>3. Key Findings &amp; Attribution</h2>
+        <ul>
+          <li><strong>Regime Persistence &amp; Early Warning:</strong> Both Bull and Bear states exhibited <strong>98.2% daily persistence</strong>. Critically, estimated transition dynamics showed markets did <em>not</em> jump directly from Bull to Bear; instead they passed through a transitional "Normal" regime, creating an actionable early-warning window to de-risk.</li>
+          <li><strong>Risk-Adjusted Performance:</strong> On the out-of-sample window, the adaptive system achieved a <strong>Sharpe ratio of 13.535</strong>, a <strong>Sortino ratio of 30.964</strong> (versus <strong>3.27</strong> for the static benchmark), maximum drawdown of <strong>−2.1%</strong>, and CAGR of <strong>10.9%</strong>.</li>
+          <li><strong>P&amp;L Alpha Decomposition:</strong> <strong>18.53%</strong> of total profits derived purely from regime anticipation (timing), while <strong>81.47%</strong> originated from baseline volatility harvesting.</li>
+          <li><strong>Tail-Risk Stress Testing:</strong> 22-day 99% Value-at-Risk (VaR) was <strong>−20.04%</strong> and Expected Shortfall (ES) was <strong>−23.50%</strong>, confirming that dynamic switching moderates but does not eliminate extreme tail risk.</li>
+          <li><strong>Robustness Disclosure:</strong> Seed sensitivity across runs ranged between <strong>19.68 and 32.67</strong> and is explicitly disclosed in the study documentation.</li>
+        </ul>
+
+        <h2>4. Personal Technical Contribution</h2>
+        <p>Within Group 17850, Erastus Gitau Nyoike owned the end-to-end data and quantitative modelling layer:</p>
+        <ul>
+          <li>Built the automated data ingestion pipeline and engineered return, realized-volatility, and Mahalanobis turbulence features.</li>
+          <li>Implemented the 3-state Gaussian HMM with strict causal filtering to eliminate look-ahead bias.</li>
+          <li>Implemented the regime-switching MS-GARCH(1,1) model with Student-t innovations and resolved label-switching for consistent state interpretation across walk-forward windows.</li>
+          <li>Compiled and authored the final MScFE 690 Capstone report and presentation deck.</li>
+        </ul>
+      </article>
+
+      <aside style="display:grid;gap:18px">
+        <div class="callout">
+          <strong>Simulation &amp; Research Disclaimer</strong>
+          <p>All metrics reported on this page originate from the study's simulation and backtesting framework. They are presented strictly as academic research findings and should not be interpreted as live trading performance, investment advice, or guaranteed future returns.</p>
+        </div>
+
+        <div class="card">
+          <h3>Study Specification</h3>
+          <div class="proj-meta" style="margin-top:4px;border-top:none;padding-top:0;display:grid;gap:8px">
+            <div><strong>Course:</strong> MScFE 690 (3 graduate credits)</div>
+            <div><strong>Institution:</strong> WorldQuant University</div>
+            <div><strong>Grade:</strong> 100% — Excellent</div>
+            <div><strong>Group:</strong> 17850</div>
+            <div><strong>Co-Author:</strong> Given Phazamisa Mashele</div>
+            <div><strong>Instructor:</strong> Prof. Tiberiu Stoica</div>
+            <div><strong>OOS Window:</strong> Oct 2024 – Sep 2026</div>
+            <div><strong>Data Span:</strong> Jan 2015 – Sep 2026</div>
+            <div><strong>Seed Sensitivity:</strong> 19.68 – 32.67</div>
+          </div>
+          <div class="chips">
+            <span class="chip gold">Gaussian HMM</span>
+            <span class="chip gold">MS-GARCH(1,1)</span>
+            <span class="chip">Student-t</span>
+            <span class="chip">hmmlearn</span>
+            <span class="chip">arch</span>
+            <span class="chip">yfinance</span>
+            <span class="chip">Monte Carlo</span>
+            <span class="chip">Causal Filtering</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Verify &amp; Explore</h3>
+          <p>Inspect the archived research repository or review the academic transcript entry confirming the 100% grade.</p>
+          <div style="display:grid;gap:10px;margin-top:16px">
+            <a class="btn btn-gold btn-sm" href="https://drive.google.com/drive/folders/1aImUAA7RJpzCJMmQ-R_X_uMXDGH39267?usp=sharing" target="_blank" rel="noopener">Open Code Repository</a>
+            <a class="btn btn-ghost btn-sm" href="/transcript/">View Transcript Entry</a>
+            <a class="btn btn-ghost btn-sm" href="/contact/?service=Quantitative+Research+%26+Financial+Modelling">Discuss Similar Research</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div><h3>Erastus Gitau Nyoike, MScFE</h3><p style="color:var(--muted);font-size:.86rem">Financial engineer, quantitative analyst and data science professional.</p></div>
+      <div><h4>Knowledge Base</h4><ul><li><a href="/">Home</a></li><li><a href="/research/">Research &amp; Work</a></li><li><a href="/capstone/">MScFE 690 Capstone</a></li><li><a href="/credentials/">Credentials &amp; Skills</a></li></ul></div>
+      <div><h4>Evidence &amp; Services</h4><ul><li><a href="/transcript/">Course-by-Course Transcript</a></li><li><a href="/services/">Advisory Services</a></li><li><a href="/contact/">Contact &amp; Verification</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="mailto:actuarynyoike@gmail.com">actuarynyoike@gmail.com</a></li><li><a href="https://wa.me/254742419979" target="_blank" rel="noopener">WhatsApp: +254 742 419 979</a></li><li><a href="https://www.credly.com/users/erastus-nyoike/badges/credly" target="_blank" rel="noopener">Credly badges</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr"></span> Erastus Gitau Nyoike. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<button type="button" id="toTop" aria-label="Back to top">↑</button>
+<script src="/assets/profile-data.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/chat.js"></script>
+</body>
+</html>
