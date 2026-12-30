@@ -8,15 +8,16 @@ Erastus Gitau Nyoike is a Kenya-based Financial Engineer, Data Scientist and Qua
 - / — Home: overview, credentials bar, section navigator, featured research, and CTA
 - /research/ — Filterable library of 9 applied analytics & ML studies (8 WQU Applied Data Science Lab projects + freelance analytics since 2017)
 - /capstone/ — Full MScFE 690 monograph ("Effect of Market Regime on Option Volatility", NDX/VXN, Group 17850, 100%)
+- /notes/ — Technical notes on regime-switching volatility, causal validation, and tail-risk reporting (VaR/ES)
 - /credentials/ — Education & experience timelines, 9 MScFE core competencies, Credly badges, and full skill taxonomy
-- /transcript/ — Searchable course-by-course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers) with CSV export
+- /transcript/ — Searchable view-only course-by-course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers)
 - /services/ — Six quantitative advisory service lines and four-step engagement process
 - /contact/ — Direct contact links, Credly verification, privacy/references policy, and enquiry form
 
 ## Education & Verified Credentials
 - MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed.
 - Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average (https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181).
-- Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end-to-end ML projects, all ≥90%).
+- Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end-to-end ML projects, all ≥90%) (https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459).
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
 - Data Analytics & Visualization Job Simulation, Accenture North America / Forage, Jul 2024.
 - BSc Actuarial Science, Kisii University, conferred 19 Dec 2014, Second Class Honours (Upper Division).
@@ -25,7 +26,7 @@ Erastus Gitau Nyoike is a Kenya-based Financial Engineer, Data Scientist and Qua
 ## Capstone (MScFE 690)
 Title: Effect of Market Regime on Option Volatility: Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX).
 Methods: 3-state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk-forward OOS (Oct 2024–Sep 2026), 1,000-path 22-day Monte Carlo stress test.
-Reported simulation metrics: Grade 100%, Sharpe 13.535, Sortino 30.964 (vs static benchmark 3.27), MaxDD -2.1%, CAGR 10.9%, 18.53% regime-timing alpha (81.47% volatility harvesting), 98.2% daily persistence, 22-day 99% VaR -20.04%, ES -23.50%. Simulation-based, not live trading performance.
+Reported findings (volatility-proxy simulation, not live trading performance): Grade 100%, 98.2% daily regime persistence, 18.53% regime-timing attribution (81.47% volatility harvesting), MaxDD -2.1%, CAGR 10.9%, 22-day 99% VaR -20.04%, ES -23.50%. Full simulation ratios (Sharpe 13.535, Sortino 30.964 vs static 3.27) and seed sensitivity (19.68–32.67) are documented with caveats on /capstone/.
 
 ## Services
 - Quantitative Research & Financial Modelling
@@ -38,7 +39,8 @@ Reported simulation metrics: Grade 100%, Sharpe 13.535, Sortino 30.964 (vs stati
 ## Contact
 - Email: mailto:actuarynyoike@gmail.com
 - WhatsApp: https://wa.me/254742419979
-- Alternate Phone: tel:+254716740436
+- LinkedIn: https://linkedin.com/in/erastus-nyoike-97862b2b3/
+- GitHub: https://github.com/erastusnyoike
 - Credly: https://www.credly.com/users/erastus-nyoike/badges/credly
 
 ## Privacy

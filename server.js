@@ -53,6 +53,11 @@ app.all("/api/chat", (req, res) => {
   });
 });
 
+// Block access to private raw attachment folder
+app.use("/assets/aistudio", (_req, res) => {
+  res.status(403).send("Forbidden");
+});
+
 // Serve static assets from ./public (index.html, robots.txt, sitemap.xml, llms.txt, images)
 app.use(
   express.static(publicDir, {
@@ -61,9 +66,12 @@ app.use(
   })
 );
 
-// Single-page application fallback matching wrangler.jsonc "not_found_handling"
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(publicDir, "index.html"));
+// Serve 404 for missing static assets instead of HTML fallback
+app.get("*", (req, res) => {
+  if (path.extname(req.path)) {
+    return res.status(404).send("Not Found");
+  }
+  return res.status(404).sendFile(path.join(publicDir, "index.html"));
 });
 
 app.listen(PORT, HOST, () => {

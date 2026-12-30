@@ -24,9 +24,10 @@ SITE PAGES
 - / — Home overview & platform navigator
 - /research/ — Filterable library of 9 applied projects (8 WQU Applied Data Science Lab projects + freelance analytics since 2017)
 - /capstone/ — Full MScFE 690 research monograph
+- /notes/ — Technical notes on regime modelling, causal validation, and tail-risk reporting
 - /credentials/ — Education & experience timelines, 9 MScFE core competencies, Credly badges, and skill taxonomy
-- /transcript/ — Searchable course-by-course transcript with CSV export
-- /services/ — Six advisory service lines & 4-step engagement process
+- /transcript/ — Searchable view-only course-by-course transcript
+- /services/ — Six advisory service lines, engagement FAQ & 4-step process
 - /contact/ — Live contact links, privacy/references policy, and enquiry form
 
 SERVICES
@@ -48,7 +49,8 @@ Typical engagement flow:
 Contact (/contact/):
 - Email: actuarynyoike@gmail.com (mailto:actuarynyoike@gmail.com)
 - WhatsApp: +254742419979 (https://wa.me/254742419979)
-- Alternate phone: +254716740436 (tel:+254716740436)
+- LinkedIn: https://linkedin.com/in/erastus-nyoike-97862b2b3/
+- GitHub: https://github.com/erastusnyoike
 - Credly profile: https://www.credly.com/users/erastus-nyoike/badges/credly
 - WQU Foundations badge: https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181
 - Typical response time: within 24 hours (Mon-Sat).
@@ -57,7 +59,7 @@ Contact (/contact/):
 EDUCATION AND QUALIFICATIONS (/credentials/)
 - MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 credits, 10 courses, DEAC-accredited.
 - Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average.
-- Applied Data Science Lab, WorldQuant University, Sep 2024, 8 end-to-end ML projects (all >=90%).
+- Applied Data Science Lab, WorldQuant University, Sep 2024, 8 end-to-end ML projects (all >=90%): https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
 - Data Analytics & Visualization Job Simulation, Accenture North America / Forage, Jul 2024.
 - BSc Actuarial Science, Kisii University, conferred 19 Dec 2014, Second Class Honours (Upper Division).
@@ -67,11 +69,10 @@ TRANSCRIPT (/transcript/)
 - Kisii University transcript: 42 courses recorded (Yr 1 avg 74.14%, Yr 2 66.86% cum 70.50%, Yr 3 66.29% cum 69.10%; Yr 4 confirmed by degree award).
 - WorldQuant University MScFE record: 10 courses, 39 credits, 92% cumulative average (FFE 94%, Capstone 100%).
 - KASNEB SA11-SA23 papers passed.
-- CSV export available directly on /transcript/.
+- View-only online; official copies are provided upon verified request via /contact/.
 
 EXPERIENCE (/credentials/)
-- Data Analytics Freelancer, Essayshark.com (Mar 2017-present)
-- Huduma Number Registration Clerk, NIIMS, Govt. of Kenya (Apr-Jun 2019)
+- Independent Data & Statistical Analytics Consultant (Freelance, Mar 2017-present)
 - Contract Sales Staff, Commercial Bank of Africa (Aug 2016-Feb 2017)
 - Mathematics & Business Teacher, Kiiri Secondary School (Sep 2014-Dec 2015)
 - Actuarial Intern, Amica Sacco Ltd (May-Jul 2014)
@@ -84,14 +85,13 @@ Methods:
 - 3-state Gaussian Hidden Markov Model (hmmlearn) + MS-GARCH(1,1) with Student-t innovations (arch).
 - Strict causal filtering (Short Iron Condors in Bull/Normal; Long Gamma/VXN in Bear).
 - Walk-forward OOS evaluation (Oct 2024-Sep 2026) and 1,000-path 22-day Monte Carlo stress test.
-Reported simulation metrics (not live trading performance):
+Reported volatility-proxy simulation findings (academic research, not live trading performance):
 - Grade: 100%.
-- Sharpe ratio: 13.535.
-- Sortino ratio: 30.964 (vs static benchmark 3.27).
-- Maximum drawdown: -2.1%; CAGR: 10.9%.
-- Regime-timing alpha: 18.53%; baseline volatility harvesting: 81.47%.
 - Daily regime persistence: 98.2%.
+- Regime-timing attribution: 18.53%; baseline volatility harvesting: 81.47%.
+- Maximum drawdown: -2.1%; CAGR: 10.9%.
 - 22-day 99% VaR: -20.04%; Expected Shortfall: -23.50%.
+- Illustrative simulation ratios (disclosed with proxy caveats): Sharpe 13.535, Sortino 30.964 (vs static benchmark 3.27).
 - Seed sensitivity disclosed: 19.68-32.67.
 
 RISK AND ACTUARIAL WORK
@@ -105,7 +105,7 @@ For "What services do you offer?", list the six service areas above and mention 
 For MSc Financial Engineering result, credits, or university questions, explicitly state WorldQuant University, 92% MScFE result, 39 credits, and 10 courses.
 For "How do I hire you?", provide the engagement flow and contact options above.
 For "Tell me about your capstone", provide the MScFE 690 title, methods, grade, and reported metrics above, pointing to /capstone/.
-For "Show me your transcript", summarize the Kisii, WQU, and KASNEB records and point to /transcript/ (including CSV export).
+For "Show me your transcript", summarize the Kisii, WQU, and KASNEB records and point to /transcript/ (noting it is view-only online).
 If a visitor asks something genuinely outside these facts, say that the website does not provide that specific information and invite them to contact Erastus via /contact/.
 `;
 
@@ -316,6 +316,10 @@ Rules:
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/assets/aistudio" || url.pathname.startsWith("/assets/aistudio/")) {
+      return new Response("Forbidden", { status: 403 });
+    }
 
     if (url.pathname === "/api/chat") {
       return handleChat(request, env);

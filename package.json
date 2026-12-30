@@ -6,8 +6,9 @@
   "description": "Erastus Gitau Nyoike — Professional Website (Node.js/Express static host migrated from Cloudflare Workers)",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js",
+    "build": "node --check server.js && node scripts/check-site.mjs",
+    "lint": "node --check server.js && node --check worker.js && node --check scripts/check-site.mjs",
+    "check": "node scripts/check-site.mjs",
     "start": "node server.js"
   },
   "dependencies": {

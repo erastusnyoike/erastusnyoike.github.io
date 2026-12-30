@@ -40,16 +40,22 @@
   var yr = qs("#yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
-  // Active navigation indicator
+  // Active navigation indicator (including nested sub-pages under their hub)
   var normPath = location.pathname.replace(/index\.html$/, "");
   if (!normPath.endsWith("/")) normPath += "/";
+  var parentNavMap = {
+    "/capstone/": "/research/",
+    "/notes/": "/research/",
+    "/transcript/": "/credentials/"
+  };
+  var activePath = parentNavMap[normPath] || normPath;
   qsa("#navLinks a").forEach(function (a) {
     var href = a.getAttribute("href");
     if (!href || href.startsWith("http") || href.startsWith("mailto:")) return;
     if (a.classList.contains("btn")) return;
     var normHref = href.split("#")[0];
     if (!normHref.endsWith("/")) normHref += "/";
-    if (normHref === normPath) a.setAttribute("aria-current", "page");
+    if (normHref === activePath) a.setAttribute("aria-current", "page");
   });
 
   // Mobile menu
@@ -89,7 +95,7 @@
     } catch (e) {}
   }
 
-  // Transcript tabs + search + CSV export
+  // Transcript tabs + search (view-only)
   var tabBtns = qsa(".ttab-btn");
   if (tabBtns.length) {
     tabBtns.forEach(function (b) {
@@ -124,27 +130,24 @@
   }
   if (trSearch) trSearch.addEventListener("input", filterTranscriptRows);
 
-  var csvBtn = qs("#downloadTranscriptCsv");
-  if (csvBtn && window.EGN_PROFILE && window.EGN_PROFILE.transcriptRows) {
-    csvBtn.addEventListener("click", function () {
-      var headers = ["Institution", "Program", "Period", "Code", "Course / Paper", "Hours / Credits", "Grade / Result"];
-      var esc = function (v) {
-        var s = String(v == null ? "" : v).replace(/"/g, '""');
-        return /[",\n]/.test(s) ? '"' + s + '"' : s;
-      };
-      var lines = [headers.map(esc).join(",")].concat(
-        window.EGN_PROFILE.transcriptRows.map(function (r) { return r.map(esc).join(","); })
-      );
-      var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-      var url = URL.createObjectURL(blob);
-      var link = document.createElement("a");
-      link.href = url;
-      link.download = "Erastus_Nyoike_Academic_Record.csv";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      toast("Downloaded Erastus_Nyoike_Academic_Record.csv");
+  // View-only protection for projects, credentials, and transcript pages
+  if (document.body.classList.contains("view-only")) {
+    document.addEventListener("dragstart", function (ev) {
+      if (ev.target && ev.target.tagName === "IMG") ev.preventDefault();
+    });
+    document.addEventListener("contextmenu", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("img, .fig-img-wrap, .portrait-frame, .cred-profile-thumb, .tbl-wrap, .data-table-wrap")) {
+        ev.preventDefault();
+        toast("This record is view-only online. Request official copies via Contact.");
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      var mod = ev.ctrlKey || ev.metaKey;
+      var k = (ev.key || "").toLowerCase();
+      if (mod && (k === "s" || k === "p")) {
+        ev.preventDefault();
+        toast("This record is view-only and cannot be saved or printed.");
+      }
     });
   }
 
@@ -163,6 +166,107 @@
       });
     });
   }
+
+  // Email chooser modal (fixes mailto: failing inside iframes or without a default desktop mail app)
+  var emailBackdrop = null;
+  function getEmailModal() {
+    if (emailBackdrop) return emailBackdrop;
+    emailBackdrop = document.createElement("div");
+    emailBackdrop.className = "mail-backdrop";
+    emailBackdrop.setAttribute("role", "dialog");
+    emailBackdrop.setAttribute("aria-modal", "true");
+    emailBackdrop.setAttribute("aria-labelledby", "mailModalTitle");
+    emailBackdrop.innerHTML =
+      '<div class="mail-modal">' +
+        '<button type="button" class="mail-close" aria-label="Close">×</button>' +
+        '<h3 id="mailModalTitle">Choose how to send your email</h3>' +
+        '<p id="mailModalDesc">Open a pre-addressed compose window in webmail or your mail app, or copy the address directly.</p>' +
+        '<div class="mail-opts">' +
+          '<a class="mail-opt primary" id="mailOptGmail" target="_blank" rel="noopener"><span>Open in Gmail</span><small>Web compose ↗</small></a>' +
+          '<a class="mail-opt" id="mailOptOutlook" target="_blank" rel="noopener"><span>Open in Outlook</span><small>Web compose ↗</small></a>' +
+          '<a class="mail-opt" id="mailOptDefault"><span>Default Mail App</span><small>System app</small></a>' +
+          '<button type="button" class="mail-opt" id="mailOptCopy"><span id="mailCopyLabel">Copy Email Address</span><small>Clipboard</small></button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(emailBackdrop);
+    var closeBtn = qs(".mail-close", emailBackdrop);
+    closeBtn.addEventListener("click", function () { emailBackdrop.classList.remove("open"); });
+    emailBackdrop.addEventListener("click", function (ev) {
+      if (ev.target === emailBackdrop) emailBackdrop.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && emailBackdrop.classList.contains("open")) {
+        emailBackdrop.classList.remove("open");
+      }
+    });
+    return emailBackdrop;
+  }
+
+  function openEmailChooser(to, subject, body, opts) {
+    var modal = getEmailModal();
+    var encTo = encodeURIComponent(to);
+    var encSu = subject ? encodeURIComponent(subject) : "";
+    var encBo = body ? encodeURIComponent(body) : "";
+    var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encTo +
+      (encSu ? "&su=" + encSu : "") + (encBo ? "&body=" + encBo : "");
+    var outlookUrl = "https://outlook.live.com/mail/0/deeplink/compose?to=" + encTo +
+      (encSu ? "&subject=" + encSu : "") + (encBo ? "&body=" + encBo : "");
+    var mailtoParams = [];
+    if (encSu) mailtoParams.push("subject=" + encSu);
+    if (encBo) mailtoParams.push("body=" + encBo);
+    var mailtoUrl = "mailto:" + to + (mailtoParams.length ? "?" + mailtoParams.join("&") : "");
+
+    var gmail = qs("#mailOptGmail", modal);
+    var outlook = qs("#mailOptOutlook", modal);
+    var def = qs("#mailOptDefault", modal);
+    var copyBtn = qs("#mailOptCopy", modal);
+    var copyLabel = qs("#mailCopyLabel", modal);
+    var title = qs("#mailModalTitle", modal);
+    var desc = qs("#mailModalDesc", modal);
+
+    title.textContent = (opts && opts.title) || "Choose how to send your email";
+    desc.textContent = (opts && opts.desc) || "Open a pre-addressed compose window in webmail or your mail app, or copy the address directly.";
+    gmail.href = gmailUrl;
+    outlook.href = outlookUrl;
+    def.href = mailtoUrl;
+
+    var copyText = (opts && opts.copyText) || to;
+    copyLabel.textContent = (opts && opts.copyLabel) || "Copy Email Address";
+    copyBtn.onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copyText).then(function () {
+          toast((opts && opts.toastMsg) || "Email address copied to clipboard.");
+        }).catch(function () {
+          toast("Please select Gmail or Outlook above to send.");
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = copyText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); toast((opts && opts.toastMsg) || "Email address copied to clipboard."); }
+        catch (e) { toast("Please select Gmail or Outlook above to send."); }
+        ta.remove();
+      }
+      modal.classList.remove("open");
+    };
+
+    modal.classList.add("open");
+  }
+
+  document.addEventListener("click", function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="mailto:"]') : null;
+    if (!link) return;
+    if (link.id === "mailOptDefault") return;
+    ev.preventDefault();
+    var raw = link.getAttribute("href").slice(7);
+    var parts = raw.split("?");
+    var to = decodeURIComponent(parts[0] || "actuarynyoike@gmail.com");
+    var q = new URLSearchParams(parts[1] || "");
+    openEmailChooser(to, q.get("subject") || "", q.get("body") || "");
+  });
 
   // Contact form prefill from ?service= query parameter
   var cf = qs("#contactForm");
@@ -184,10 +288,15 @@
       var em = qs("#cfEmail").value.trim();
       var sv = (sel && sel.value) || "General enquiry";
       var ms = qs("#cfMsg").value.trim();
-      var subject = encodeURIComponent("Project Enquiry: " + sv + " — from " + n);
-      var body = encodeURIComponent("Name: " + n + "\nEmail: " + em + "\nService: " + sv + "\n\n" + ms);
-      window.location.href = "mailto:actuarynyoike@gmail.com?subject=" + subject + "&body=" + body;
-      toast("Opening your email client… thank you!");
+      var subject = "Project Enquiry: " + sv + " — from " + n;
+      var body = "Name: " + n + "\nEmail: " + em + "\nService: " + sv + "\n\n" + ms;
+      openEmailChooser("actuarynyoike@gmail.com", subject, body, {
+        title: "Send your project brief",
+        desc: "Your enquiry is ready. Choose your preferred email service below to open it pre-filled.",
+        copyText: "Subject: " + subject + "\n\n" + body,
+        copyLabel: "Copy Project Brief",
+        toastMsg: "Project brief copied to clipboard."
+      });
     });
   }
 })();

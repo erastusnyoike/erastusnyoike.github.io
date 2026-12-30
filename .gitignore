@@ -1,2 +1,4 @@
-﻿.wrangler/
+.wrangler/
 node_modules/
+public/assets/aistudio/
+
