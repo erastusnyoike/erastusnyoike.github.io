@@ -15,7 +15,7 @@ Erastus Gitau Nyoike is a Kenya-based Financial Engineer, Data Scientist and Qua
 - /contact/ — Direct contact links, Credly verification, privacy/references policy, and enquiry form
 
 ## Education & Verified Credentials
-- MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed.
+- MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed (https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e).
 - Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average (https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181).
 - Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end-to-end ML projects, all ≥90%) (https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459).
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.

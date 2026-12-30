@@ -57,7 +57,7 @@ Contact (/contact/):
 - Privacy: No postal address, national ID, student/admission numbers, or referee contacts are published. References are available on request.
 
 EDUCATION AND QUALIFICATIONS (/credentials/)
-- MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 credits, 10 courses, DEAC-accredited.
+- MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 credits, 10 courses, DEAC-accredited (https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e).
 - Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average.
 - Applied Data Science Lab, WorldQuant University, Sep 2024, 8 end-to-end ML projects (all >=90%): https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
