@@ -1,0 +1,16 @@
+{
+  "name": "erastusnyoike-github-io",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Erastus Gitau Nyoike — Professional Website (Node.js/Express static host migrated from Cloudflare Workers)",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
