@@ -22,22 +22,25 @@ IDENTITY AND LOCATION
 
 SITE PAGES
 - / — Home overview & platform navigator
-- /research/ — Filterable library of 9 applied projects (8 WQU Applied Data Science Lab projects + freelance analytics since 2017)
+- /research/ — Filterable library of 8 WQU Applied Data Science Lab projects plus freelance analytics since 2017
 - /capstone/ — Full MScFE 690 research monograph
 - /notes/ — Technical notes on regime modelling, causal validation, and tail-risk reporting
-- /credentials/ — Education & experience timelines, 9 MScFE core competencies, Credly badges, and skill taxonomy
+- /credentials/ — Education & experience timelines, competencies across six credentials (including nested FFE certificate), Credly badges, and skill taxonomy
 - /transcript/ — Searchable view-only course-by-course transcript
-- /services/ — Six advisory service lines, engagement FAQ & 4-step process
+- /services/ — Nine advisory service lines, engagement FAQ, 3-step hiring flow & 4-phase delivery lifecycle
 - /contact/ — Live contact links, privacy/references policy, and enquiry form
 
 SERVICES
-The website presents six professional service areas (/services/):
+The website presents nine professional service areas (/services/):
 1. Quantitative Research & Financial Modelling
-2. Data Analytics & Business Intelligence
-3. Machine Learning & AI Solutions
-4. Risk Management & Actuarial Consulting
-5. Statistical & Survey Consulting
-6. Training & Capacity Building
+2. Portfolio Optimization, Derivatives & Hedging
+3. Risk Management & Actuarial Consulting
+4. Macro-Financial & Market Structure Research
+5. Machine Learning, Econometrics & AI Solutions
+6. Data Engineering, Databases & API Pipelines
+7. Data Analytics & Business Intelligence
+8. Statistical & Survey Consulting
+9. Financial Governance, Accounting, Tax & Training
 
 HIRING
 Visitors can engage Erastus for consulting, retainers, and research collaborations.
@@ -52,13 +55,15 @@ Contact (/contact/):
 - LinkedIn: https://linkedin.com/in/erastus-nyoike-97862b2b3/
 - GitHub: https://github.com/erastusnyoike
 - Credly profile: https://www.credly.com/users/erastus-nyoike/badges/credly
+- WQU MScFE badge: https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e
 - WQU Foundations badge: https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181
+- WQU Applied Data Science Lab badge: https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459
 - Typical response time: within 24 hours (Mon-Sat).
 - Privacy: No postal address, national ID, student/admission numbers, or referee contacts are published. References are available on request.
 
 EDUCATION AND QUALIFICATIONS (/credentials/)
 - MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 credits, 10 courses, DEAC-accredited (https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e).
-- Foundations of Financial Engineering, WorldQuant University, Feb 2025, 8 graduate credits, 94% average.
+- Foundations of Financial Engineering (nested within MScFE), WorldQuant University, 12 Feb 2025, 8 graduate credits, 94% average (https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181).
 - Applied Data Science Lab, WorldQuant University, Sep 2024, 8 end-to-end ML projects (all >=90%): https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
 - Data Analytics & Visualization Job Simulation, Accenture North America / Forage, Jul 2024.
@@ -101,7 +106,7 @@ TOOLS AND TECHNICAL AREAS
 Python (pandas, NumPy, hmmlearn, arch, scikit-learn, Plotly Dash), R, SQL, MongoDB, SQLite, Linux CLI, API design, ETL pipelines, Power BI, Tableau, Excel, SPSS, SAS, Minitab, survey design, official statistics dissemination, and financial operations/governance.
 
 ANSWERING RULES
-For "What services do you offer?", list the six service areas above and mention /services/.
+For "What services do you offer?", list the nine service areas above and mention /services/.
 For MSc Financial Engineering result, credits, or university questions, explicitly state WorldQuant University, 92% MScFE result, 39 credits, and 10 courses.
 For "How do I hire you?", provide the engagement flow and contact options above.
 For "Tell me about your capstone", provide the MScFE 690 title, methods, grade, and reported metrics above, pointing to /capstone/.
