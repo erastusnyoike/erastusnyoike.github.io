@@ -95,23 +95,41 @@
     } catch (e) {}
   }
 
-  // Transcript tabs + search (view-only)
+  // Transcript tabs + search (view-only, supports #kisii, #wqu, #kasneb deep links)
   var tabBtns = qsa(".ttab-btn");
+  function activateTranscriptTab(key, scroll) {
+    var match = null;
+    tabBtns.forEach(function (x) {
+      var isOn = x.getAttribute("data-ttab") === key;
+      x.classList.toggle("on", isOn);
+      x.setAttribute("aria-selected", isOn ? "true" : "false");
+      if (isOn) match = x;
+    });
+    if (!match) return false;
+    qsa(".ttab-panel").forEach(function (p) { p.classList.remove("on"); });
+    var target = qs("#ttab-" + key);
+    if (target) target.classList.add("on");
+    filterTranscriptRows();
+    if (scroll) {
+      var sec = qs("#transcript-records");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return true;
+  }
   if (tabBtns.length) {
     tabBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        tabBtns.forEach(function (x) {
-          x.classList.remove("on");
-          x.setAttribute("aria-selected", "false");
-        });
-        qsa(".ttab-panel").forEach(function (p) { p.classList.remove("on"); });
-        b.classList.add("on");
-        b.setAttribute("aria-selected", "true");
-        var target = qs("#ttab-" + b.getAttribute("data-ttab"));
-        if (target) target.classList.add("on");
-        filterTranscriptRows();
+        activateTranscriptTab(b.getAttribute("data-ttab"), false);
       });
     });
+    function applyHashTab() {
+      var key = (location.hash || "").replace(/^#/, "").toLowerCase();
+      if (key === "kisii" || key === "wqu" || key === "kasneb") {
+        activateTranscriptTab(key, true);
+      }
+    }
+    applyHashTab();
+    window.addEventListener("hashchange", applyHashTab);
   }
 
   var trSearch = qs("#transcriptSearch");
