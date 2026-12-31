@@ -176,19 +176,46 @@
   </div>
 </section>
 
-<section id="client-portal" class="section-alt">
+<section id="client-portal" class="section-alt hidden">
   <div class="container">
     <span class="eyebrow">Client Workspace</span>
     <h2 class="sec-title">Track your enquiries &amp; follow-up notes</h2>
-    <p class="sec-sub">Sign in with Google before or when submitting a brief to revisit your requests, review status updates, and exchange scheduling notes in one place.</p>
+    <p class="sec-sub">Submitting the enquiry form above does not require an account. Optionally sign in with any email address or Google to revisit your saved briefs, review status updates, and exchange scheduling notes online.</p>
 
-    <div class="portal-card" id="portalSignedOut">
-      <div>
+    <div class="portal-card portal-auth-card" id="portalSignedOut">
+      <div class="portal-auth-intro">
         <h3>Already sent or preparing an enquiry?</h3>
-        <p>Sign in with your Google account to view your saved briefs and follow-up notes. No extra passwords needed.</p>
+        <p>Use your work or personal email (no Google account needed), or continue with Google in one click.</p>
+        <div class="portal-mode-tabs" role="tablist" aria-label="Account mode">
+          <button type="button" class="portal-tab active" id="portalTabSignIn" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="portal-tab" id="portalTabSignUp" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form class="portal-email-form" id="portalEmailForm" novalidate>
+          <div class="portal-field hidden" id="portalNameWrap">
+            <label for="portalName">Name / organisation (optional)</label>
+            <input type="text" id="portalName" autocomplete="name" maxlength="120" placeholder="Your name or company">
+          </div>
+          <div class="portal-field">
+            <label for="portalEmail">Email address</label>
+            <input type="email" id="portalEmail" autocomplete="email" maxlength="200" placeholder="you@company.com" required>
+          </div>
+          <div class="portal-field">
+            <label for="portalPassword">Password</label>
+            <input type="password" id="portalPassword" autocomplete="current-password" minlength="6" maxlength="128" placeholder="At least 6 characters" required>
+          </div>
+          <div class="portal-email-actions">
+            <button type="submit" class="btn btn-gold" id="portalEmailSubmitBtn">Sign in with Email</button>
+            <button type="button" class="portal-link-btn" id="portalResetBtn">Forgot password?</button>
+          </div>
+        </form>
+        <p class="portal-msg hidden" id="portalAuthMsg" role="status"></p>
         <p class="portal-msg error hidden" id="portalAuthError" role="alert"></p>
       </div>
-      <button type="button" class="btn btn-gold" id="portalSignInBtn">Sign in with Google</button>
+      <div class="portal-auth-divider" aria-hidden="true"><span>or</span></div>
+      <div class="portal-auth-social">
+        <button type="button" class="btn btn-ghost" id="portalSignInBtn">Continue with Google</button>
+        <small class="portal-auth-note">Prefer not to create an account? Use the form above, email, or WhatsApp directly.</small>
+      </div>
     </div>
 
     <div class="portal-card portal-panel hidden" id="portalSignedIn">

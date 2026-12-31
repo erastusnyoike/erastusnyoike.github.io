@@ -1,12 +1,5 @@
-/* Client portal & enquiry submission powered by /api/inquiries and Firebase Google Sign-In. */
-import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut
-} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+/* Client portal & enquiry submission powered by /api/inquiries and Firebase Auth (Email/Password + Google). */
+const FIREBASE_CDN_VERSION = "11.1.0";
 
 const STATUS_LABELS = {
   new: "New",
@@ -15,6 +8,7 @@ const STATUS_LABELS = {
   closed: "Closed"
 };
 
+let firebaseMod = null;
 let auth = null;
 let googleProvider = null;
 let currentUser = null;
@@ -52,6 +46,11 @@ function applyStaticFallbackMode() {
   }
 }
 
+function revealPortalSection() {
+  const portal = document.getElementById("client-portal");
+  if (portal) portal.classList.remove("hidden");
+}
+
 function openBriefInEmailChooser(payload, refId) {
   if (typeof window.EGN_OPEN_EMAIL_CHOOSER !== "function") return;
   const subjectLabel = payload.engagement
@@ -74,6 +73,16 @@ function openBriefInEmailChooser(payload, refId) {
   });
 }
 
+async function loadFirebaseModules() {
+  if (firebaseMod) return firebaseMod;
+  const [appSdk, authSdk] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-auth.js`)
+  ]);
+  firebaseMod = { appSdk, authSdk };
+  return firebaseMod;
+}
+
 async function ensureAuth() {
   if (auth) return auth;
   const res = await fetch("/api/auth-config", { cache: "no-store" });
@@ -88,10 +97,12 @@ async function ensureAuth() {
     return null;
   }
   const config = await res.json();
-  const app = getApps().length ? getApp() : initializeApp(config);
-  auth = getAuth(app);
-  googleProvider = new GoogleAuthProvider();
-  onAuthStateChanged(auth, (user) => {
+  revealPortalSection();
+  const { appSdk, authSdk } = await loadFirebaseModules();
+  const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(config);
+  auth = authSdk.getAuth(app);
+  googleProvider = new authSdk.GoogleAuthProvider();
+  authSdk.onAuthStateChanged(auth, (user) => {
     currentUser = user;
     renderAuthState();
   });
@@ -472,34 +483,202 @@ async function loadPortalInquiries() {
   }
 }
 
+function formatAuthError(err, method) {
+  const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
+  if (code === "auth/popup-closed-by-user") {
+    return "Sign-in window closed before finishing.";
+  }
+  if (code === "auth/popup-blocked") {
+    return "Your browser blocked the sign-in pop-up. Please allow pop-ups for this site and try again.";
+  }
+  if (code === "auth/unauthorized-domain") {
+    return `This domain (${location.hostname}) is not authorized for sign-in in Firebase Console yet.`;
+  }
+  if (code === "auth/operation-not-allowed") {
+    return method === "email"
+      ? "Email & password sign-in is not enabled in Firebase Console yet. Enable it under Authentication → Sign-in method, or use Google / the enquiry form above."
+      : "Google Sign-In is not enabled for this Firebase project yet.";
+  }
+  if (code === "auth/invalid-email") {
+    return "Please enter a valid email address.";
+  }
+  if (code === "auth/missing-password") {
+    return "Please enter your password.";
+  }
+  if (code === "auth/weak-password") {
+    return "Please choose a stronger password (at least 6 characters).";
+  }
+  if (code === "auth/email-already-in-use") {
+    return "An account already exists for that email. Switch to Sign in, or use Forgot password?";
+  }
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+    return "Email or password did not match. Please check and try again, or create an account.";
+  }
+  if (code === "auth/too-many-requests") {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+  if (code === "auth/network-request-failed") {
+    return "Network error while contacting the sign-in service. Check your connection or extensions and retry.";
+  }
+  if (code) {
+    return method === "email"
+      ? `Could not complete email sign-in (${code}).`
+      : `Could not complete Google Sign-In (${code}).`;
+  }
+  if (err instanceof Error && /Failed to fetch|dynamically imported module|load/i.test(err.message)) {
+    return "Could not load sign-in script (check ad blockers or network access to gstatic.com).";
+  }
+  return method === "email"
+    ? "Could not complete email sign-in. Please check your details and try again."
+    : "Could not open Google Sign-In. Please allow pop-ups and try again.";
+}
+
+function setPortalNotice(kind, text) {
+  const errEl = document.getElementById("portalAuthError");
+  const msgEl = document.getElementById("portalAuthMsg");
+  if (errEl) {
+    errEl.textContent = kind === "error" ? text : "";
+    errEl.classList.toggle("hidden", kind !== "error" || !text);
+  }
+  if (msgEl) {
+    msgEl.textContent = kind === "success" || kind === "info" ? text : "";
+    msgEl.className = kind === "success" ? "portal-msg success" : "portal-msg";
+    msgEl.classList.toggle("hidden", (kind !== "success" && kind !== "info") || !text);
+  }
+}
+
 function bindPortalButtons() {
   const signInBtn = document.getElementById("portalSignInBtn");
   const signOutBtn = document.getElementById("portalSignOutBtn");
   const refreshBtn = document.getElementById("portalRefreshBtn");
-  const authMsg = document.getElementById("portalAuthError");
+  const tabSignIn = document.getElementById("portalTabSignIn");
+  const tabSignUp = document.getElementById("portalTabSignUp");
+  const nameWrap = document.getElementById("portalNameWrap");
+  const nameInput = document.getElementById("portalName");
+  const emailInput = document.getElementById("portalEmail");
+  const passwordInput = document.getElementById("portalPassword");
+  const emailForm = document.getElementById("portalEmailForm");
+  const emailSubmitBtn = document.getElementById("portalEmailSubmitBtn");
+  const resetBtn = document.getElementById("portalResetBtn");
 
-  if (signInBtn) {
-    signInBtn.addEventListener("click", async () => {
-      signInBtn.disabled = true;
-      if (authMsg) {
-        authMsg.textContent = "";
-        authMsg.classList.add("hidden");
+  let mode = "signin";
+
+  function applyAuthMode(nextMode) {
+    mode = nextMode;
+    const isSignUp = mode === "signup";
+    if (tabSignIn) {
+      tabSignIn.classList.toggle("active", !isSignUp);
+      tabSignIn.setAttribute("aria-selected", String(!isSignUp));
+    }
+    if (tabSignUp) {
+      tabSignUp.classList.toggle("active", isSignUp);
+      tabSignUp.setAttribute("aria-selected", String(isSignUp));
+    }
+    if (nameWrap) nameWrap.classList.toggle("hidden", !isSignUp);
+    if (passwordInput) {
+      passwordInput.autocomplete = isSignUp ? "new-password" : "current-password";
+    }
+    if (emailSubmitBtn) {
+      emailSubmitBtn.textContent = isSignUp ? "Create Account" : "Sign in with Email";
+    }
+    if (resetBtn) resetBtn.classList.toggle("hidden", isSignUp);
+    setPortalNotice("", "");
+  }
+
+  if (tabSignIn) tabSignIn.addEventListener("click", () => applyAuthMode("signin"));
+  if (tabSignUp) tabSignUp.addEventListener("click", () => applyAuthMode("signup"));
+
+  if (emailForm) {
+    emailForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = (emailInput?.value || "").trim();
+      const password = passwordInput?.value || "";
+      const displayName = (nameInput?.value || "").trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setPortalNotice("error", "Please enter a valid email address.");
+        return;
       }
+      if (!password || password.length < 6) {
+        setPortalNotice("error", "Password must be at least 6 characters.");
+        return;
+      }
+
+      const defaultLabel = mode === "signup" ? "Create Account" : "Sign in with Email";
+      if (emailSubmitBtn) {
+        emailSubmitBtn.disabled = true;
+        emailSubmitBtn.textContent = mode === "signup" ? "Creating account…" : "Signing in…";
+      }
+      setPortalNotice("", "");
+
       try {
         const instance = await ensureAuth();
-        if (!instance) return;
-        await signInWithPopup(instance, googleProvider);
-      } catch (err) {
-        if (authMsg) {
-          const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
-          authMsg.textContent =
-            code === "auth/popup-closed-by-user"
-              ? "Sign-in window closed before finishing."
-              : "Could not complete Google sign-in. Please allow pop-ups and try again.";
-          authMsg.classList.remove("hidden");
+        if (!instance || !firebaseMod) return;
+        const { authSdk } = firebaseMod;
+
+        if (mode === "signup") {
+          const cred = await authSdk.createUserWithEmailAndPassword(instance, email, password);
+          if (displayName && cred.user && typeof authSdk.updateProfile === "function") {
+            await authSdk.updateProfile(cred.user, { displayName: displayName.slice(0, 120) }).catch(() => {});
+          }
+          if (cred.user && typeof authSdk.sendEmailVerification === "function") {
+            await authSdk.sendEmailVerification(cred.user).catch(() => {});
+          }
+          if (typeof window.EGN_TOAST === "function") {
+            window.EGN_TOAST("Account created. Check your inbox to verify your email.");
+          }
+        } else {
+          await authSdk.signInWithEmailAndPassword(instance, email, password);
         }
+        if (passwordInput) passwordInput.value = "";
+      } catch (err) {
+        setPortalNotice("error", formatAuthError(err, "email"));
+      } finally {
+        if (emailSubmitBtn) {
+          emailSubmitBtn.disabled = false;
+          emailSubmitBtn.textContent = defaultLabel;
+        }
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", async () => {
+      const email = (emailInput?.value || "").trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setPortalNotice("error", "Enter your email address above first, then click Forgot password?");
+        return;
+      }
+      resetBtn.disabled = true;
+      setPortalNotice("", "");
+      try {
+        const instance = await ensureAuth();
+        if (!instance || !firebaseMod) return;
+        await firebaseMod.authSdk.sendPasswordResetEmail(instance, email);
+        setPortalNotice("success", `If an account exists for ${email}, a password reset link has been sent.`);
+      } catch (err) {
+        setPortalNotice("error", formatAuthError(err, "email"));
+      } finally {
+        resetBtn.disabled = false;
+      }
+    });
+  }
+
+  if (signInBtn) {
+    const defaultLabel = signInBtn.textContent || "Continue with Google";
+    signInBtn.addEventListener("click", async () => {
+      signInBtn.disabled = true;
+      signInBtn.textContent = "Opening Google Sign-In…";
+      setPortalNotice("", "");
+      try {
+        const instance = await ensureAuth();
+        if (!instance || !firebaseMod) return;
+        await firebaseMod.authSdk.signInWithPopup(instance, googleProvider);
+      } catch (err) {
+        setPortalNotice("error", formatAuthError(err, "google"));
       } finally {
         signInBtn.disabled = false;
+        signInBtn.textContent = defaultLabel;
       }
     });
   }
@@ -508,8 +687,8 @@ function bindPortalButtons() {
     signOutBtn.addEventListener("click", async () => {
       try {
         const instance = await ensureAuth();
-        if (!instance) return;
-        await signOut(instance);
+        if (!instance || !firebaseMod) return;
+        await firebaseMod.authSdk.signOut(instance);
       } catch {}
     });
   }
@@ -523,4 +702,13 @@ function bindPortalButtons() {
 
 bindContactForm();
 bindPortalButtons();
-ensureAuth().catch(() => {});
+ensureAuth().catch((err) => {
+  if (backendEnabled) {
+    setPortalNotice(
+      "error",
+      err instanceof Error
+        ? `Sign-in failed to initialize: ${err.message}`
+        : "Sign-in is temporarily unavailable."
+    );
+  }
+});
