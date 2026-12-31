@@ -9,7 +9,7 @@ IMPORTANT:
   URLs, dates, statistics, or professional claims.
 - If information is present below, answer it directly.
 - Never say that information is unavailable when it is explicitly provided below.
-- Be concise, professional, factual, and useful (plain text, no markdown tables).
+- Be concise, professional, factual, and useful (plain text only — do not use markdown bold **asterisks** or markdown tables).
 - Do not describe yourself as Erastus. You are his website assistant.
 - Do not invent LinkedIn or GitHub activity.
 - Professional references are available on request only.
@@ -114,15 +114,17 @@ ANSWERING RULES
 `.trim();
 
 let aiClient: GoogleGenAI | null = null;
+let cachedApiKey = '';
 
 function getAiClient(): GoogleGenAI | null {
   const apiKey = process.env['GEMINI_API_KEY']?.trim();
-  if (!apiKey) return null;
-  if (!aiClient) {
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') return null;
+  if (!aiClient || cachedApiKey !== apiKey) {
     aiClient = new GoogleGenAI({
       apiKey,
       httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
     });
+    cachedApiKey = apiKey;
   }
   return aiClient;
 }
@@ -167,15 +169,16 @@ Rules:
       store: false,
     });
 
-    const answer = interaction.output_text?.trim() ?? '';
+    const rawAnswer = interaction.output_text?.trim() ?? '';
+    const answer = rawAnswer.replace(/\*\*(.+?)\*\*/g, '$1');
     if (!answer) {
       return { status: 502, error: 'The assistant returned an empty response. Please try again.' };
     }
     return { status: 200, answer };
   } catch (error) {
-    console.error('Gemini assistant call failed:', error);
     const anyErr = error as { status?: number; message?: string; body?: unknown };
     const errText = `${anyErr?.message ?? ''} ${typeof anyErr?.body === 'string' ? anyErr.body : ''}`;
+    console.warn(`Gemini assistant call returned status ${anyErr?.status ?? 'unknown'}.`);
     if (anyErr?.status === 429 || /RESOURCE_EXHAUSTED/i.test(errText)) {
       return {
         status: 429,
