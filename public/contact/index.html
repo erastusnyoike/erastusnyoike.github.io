@@ -139,7 +139,7 @@
 
       <form class="cf" id="contactForm">
         <h2 style="font-size:1.3rem;margin-bottom:4px">Send a project enquiry</h2>
-        <p style="color:var(--muted);font-size:.86rem;margin-bottom:6px">Completing this form opens your email client with your project brief pre-filled.</p>
+        <p style="color:var(--muted);font-size:.86rem;margin-bottom:6px">Submit directly below — you'll receive an enquiry reference immediately, and you can also optionally send a copy via email.</p>
         <label for="cfName">Name / organisation</label>
         <input type="text" id="cfName" placeholder="Your name / organisation" required>
         <label for="cfEmail">Email</label>
@@ -175,6 +175,38 @@
     </div>
   </div>
 </section>
+
+<section id="client-portal" class="section-alt">
+  <div class="container">
+    <span class="eyebrow">Client Workspace</span>
+    <h2 class="sec-title">Track your enquiries &amp; follow-up notes</h2>
+    <p class="sec-sub">Sign in with Google before or when submitting a brief to revisit your requests, review status updates, and exchange scheduling notes in one place.</p>
+
+    <div class="portal-card" id="portalSignedOut">
+      <div>
+        <h3>Already sent or preparing an enquiry?</h3>
+        <p>Sign in with your Google account to view your saved briefs and follow-up notes. No extra passwords needed.</p>
+        <p class="portal-msg error hidden" id="portalAuthError" role="alert"></p>
+      </div>
+      <button type="button" class="btn btn-gold" id="portalSignInBtn">Sign in with Google</button>
+    </div>
+
+    <div class="portal-card portal-panel hidden" id="portalSignedIn">
+      <div class="portal-header">
+        <div>
+          <span class="portal-role" id="portalRoleTag">Your enquiries</span>
+          <strong id="portalUserLabel">Signed in</strong>
+        </div>
+        <div class="portal-header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="portalRefreshBtn">Refresh</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="portalSignOutBtn">Sign out</button>
+        </div>
+      </div>
+      <p class="portal-msg hidden" id="portalMsg" role="status"></p>
+      <div class="portal-list" id="portalList"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -192,6 +224,7 @@
 <button type="button" id="toTop" aria-label="Back to top">↑</button>
 <script src="/assets/profile-data.js"></script>
 <script src="/assets/site.js"></script>
+<script type="module" src="/assets/inquiries.js"></script>
 <script src="/assets/chat.js"></script>
 </body>
 </html>

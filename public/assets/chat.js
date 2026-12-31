@@ -1,4 +1,4 @@
-/* Website AI Assistant — uses /api/chat (Cloudflare Workers AI) with verified local KB fallback. */
+/* Website AI Assistant — uses /api/chat (server-side Gemini or Cloudflare Workers AI) with verified local KB fallback. */
 (function () {
   "use strict";
 
@@ -271,18 +271,26 @@
       body: JSON.stringify({ mode: "chat", message: msg })
     })
       .then(function (res) {
-        if (!res.ok) throw new Error("API unavailable");
-        return res.json();
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { status: res.status, ok: res.ok, data: data };
+        });
       })
-      .then(function (data) {
+      .then(function (result) {
         if (pending.parentNode) pending.parentNode.removeChild(pending);
-        var answer = data && typeof data.answer === "string" ? data.answer.trim() : "";
-        if (!answer) {
+        var answer = result.data && typeof result.data.answer === "string" ? result.data.answer.trim() : "";
+        if (result.ok && answer) {
+          appendMsg("bot", answer);
+          return;
+        }
+        if (result.status === 503) {
           var fb = localAnswer(msg);
           appendMsg("bot", fb.text, fb.link);
-        } else {
-          appendMsg("bot", answer);
+          return;
         }
+        var errMsg =
+          (result.data && typeof result.data.error === "string" && result.data.error.trim()) ||
+          "Unable to reach the AI assistant right now. Please try again shortly.";
+        appendMsg("bot", errMsg, { href: "/contact/", label: "Go to Contact" });
       })
       .catch(function () {
         if (pending.parentNode) pending.parentNode.removeChild(pending);

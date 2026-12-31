@@ -273,6 +273,7 @@
 
     modal.classList.add("open");
   }
+  window.EGN_OPEN_EMAIL_CHOOSER = openEmailChooser;
 
   document.addEventListener("click", function (ev) {
     var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="mailto:"]') : null;
@@ -343,6 +344,7 @@
     }
 
     cf.addEventListener("submit", function (e) {
+      if (cf.dataset.apiHandled === "true") return;
       e.preventDefault();
       var n = qs("#cfName").value.trim();
       var em = qs("#cfEmail").value.trim();
