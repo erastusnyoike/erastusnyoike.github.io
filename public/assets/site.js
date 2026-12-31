@@ -286,33 +286,82 @@
     openEmailChooser(to, q.get("subject") || "", q.get("body") || "");
   });
 
-  // Contact form prefill from ?service= query parameter
+  // Contact form prefill from ?service=, ?engagement=, and ?call=scoping query parameters
   var cf = qs("#contactForm");
   if (cf) {
     var params = new URLSearchParams(location.search);
     var svc = params.get("service");
+    var eng = params.get("engagement");
+    var callParam = params.get("call");
     var sel = qs("#cfService");
-    if (svc && sel) {
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === svc || sel.options[i].text === svc) {
-          sel.selectedIndex = i;
-          break;
+    var engSel = qs("#cfEngagement");
+    var msgEl = qs("#cfMsg");
+
+    function selectByText(selectEl, val) {
+      if (!selectEl || !val) return false;
+      for (var i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === val || selectEl.options[i].text === val) {
+          selectEl.selectedIndex = i;
+          return true;
         }
       }
+      return false;
     }
+
+    function applyCallTemplate() {
+      selectByText(engSel, "20-Min Scoping Call");
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value =
+          "I'd like to request a 20-minute scoping call.\n" +
+          "Preferred days / time window (with timezone): \n" +
+          "Preferred platform (Google Meet / Zoom / WhatsApp): \n" +
+          "Brief summary of the analytical question & data: ";
+      }
+    }
+
+    if (svc) selectByText(sel, svc);
+    if (eng) {
+      selectByText(engSel, eng);
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value =
+          "Interested in the fixed-scope starter option: " + eng + ".\n" +
+          "Brief summary of dataset / decision question: \n" +
+          "Target timeline & timezone: ";
+      }
+    } else if (callParam === "scoping") {
+      applyCallTemplate();
+    }
+
+    var callBtn = qs("#requestCallBtn");
+    if (callBtn) {
+      callBtn.addEventListener("click", function () {
+        applyCallTemplate();
+        cf.scrollIntoView({ behavior: "smooth", block: "start" });
+        var nameInput = qs("#cfName");
+        if (nameInput) setTimeout(function () { nameInput.focus(); }, 250);
+      });
+    }
+
     cf.addEventListener("submit", function (e) {
       e.preventDefault();
       var n = qs("#cfName").value.trim();
       var em = qs("#cfEmail").value.trim();
       var sv = (sel && sel.value) || "General enquiry";
+      var en = (engSel && engSel.value) || "";
       var ms = qs("#cfMsg").value.trim();
-      var subject = "Project Enquiry: " + sv + " — from " + n;
-      var body = "Name: " + n + "\nEmail: " + em + "\nService: " + sv + "\n\n" + ms;
+      var subjectLabel = en ? en + " (" + sv + ")" : sv;
+      var subject = "Project Enquiry: " + subjectLabel + " — from " + n;
+      var body =
+        "Name: " + n +
+        "\nEmail: " + em +
+        (en ? "\nEngagement Option: " + en : "") +
+        "\nService: " + sv +
+        "\n\n" + ms;
       openEmailChooser("actuarynyoike@gmail.com", subject, body, {
-        title: "Send your project brief",
+        title: en === "20-Min Scoping Call" ? "Send your call request" : "Send your project brief",
         desc: "Your enquiry is ready. Choose your preferred email service below to open it pre-filled.",
         copyText: "Subject: " + subject + "\n\n" + body,
-        copyLabel: "Copy Project Brief",
+        copyLabel: en === "20-Min Scoping Call" ? "Copy Call Request" : "Copy Project Brief",
         toastMsg: "Project brief copied to clipboard."
       });
     });

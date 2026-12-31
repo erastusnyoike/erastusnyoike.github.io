@@ -1,8 +1,8 @@
 /* Single source of truth for verified public profile facts (no private IDs, postal address, or referee contacts). */
 window.EGN_PROFILE = {
   identity: {
-    name: "Erastus Gitau Nyoike",
-    title: "Financial Engineer, Data Scientist & Quantitative Analyst",
+    name: "Erastus Nyoike",
+    title: "Financial Engineer, Actuarial Scientist & Data Scientist",
     location: "Juja Town, Kenya (remote-first, EAT UTC+3)",
     email: "actuarynyoike@gmail.com",
     emailLink: "mailto:actuarynyoike@gmail.com",

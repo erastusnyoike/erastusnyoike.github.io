@@ -1,18 +1,18 @@
-# Erastus Gitau Nyoike — Professional Knowledge Platform
+# Erastus Nyoike — Professional Knowledge Platform
 Canonical site: https://erastusnyoike.github.io/
 
 ## Identity
-Erastus Gitau Nyoike is a Kenya-based Financial Engineer, Data Scientist and Quantitative Analyst in Juja Town, Kenya (EAT, UTC+3), working remote-first with clients globally.
+Erastus Nyoike is a Kenya-based Financial Engineer, Actuarial Scientist and Data Scientist in Juja Town, Kenya (EAT, UTC+3), working remote-first with clients globally.
 
 ## Site Map
 - / — Home: overview, credentials bar, section navigator, featured research, and CTA
-- /research/ — Filterable library of 8 WQU Applied Data Science Lab projects plus independent freelance analytics since 2017
+- /research/ — Filterable library of 8 WQU Applied Data Science Lab projects plus 6 anonymized independent consulting case themes & applied tools summary (#consulting: R, Python, SPSS, SAS & macros, JMP Pro, Stata, Excel, Access, Power BI, Tableau, SQL/SQLite, Plotly Dash)
 - /capstone/ — Full MScFE 690 monograph ("Effect of Market Regime on Option Volatility", NDX/VXN, Group 17850, 100%)
 - /notes/ — Technical notes on regime-switching volatility, causal validation, and tail-risk reporting (VaR/ES)
 - /credentials/ — Education & experience timelines, competencies across six credentials (including nested FFE certificate), Credly badges, and unified skill taxonomy
 - /transcript/ — Searchable view-only course-by-course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers)
-- /services/ — Nine quantitative advisory service lines, 3-step hiring flow, and 4-phase delivery lifecycle
-- /contact/ — Direct contact links, Credly verification, privacy/references policy, and enquiry form
+- /services/ — Nine quantitative advisory service lines, 3 fixed-scope starter options (#starter-options), 3-step hiring flow, and 4-phase delivery lifecycle
+- /contact/ — Direct contact links, 20-min scoping call request with EAT/GMT/CET/EST timezone overlaps (#scoping-call), Credly verification, privacy/references policy, and enquiry form
 
 ## Education & Verified Credentials
 - MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed (https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e).

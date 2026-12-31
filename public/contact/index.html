@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact &amp; Verification | Erastus Gitau Nyoike, MScFE</title>
-<meta name="description" content="Contact Erastus Gitau Nyoike for quantitative consulting, research collaborations, data analytics, or training. Verified email, WhatsApp, Credly credentials and references policy.">
+<title>Contact &amp; Verification | Erastus Nyoike, MScFE</title>
+<meta name="description" content="Contact Erastus Nyoike for quantitative consulting, research collaborations, data analytics, or training. Verified email, WhatsApp, Credly credentials and references policy.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0f1e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact &amp; Verification | Erastus Gitau Nyoike, MScFE">
+<meta property="og:title" content="Contact &amp; Verification | Erastus Nyoike, MScFE">
 <meta property="og:description" content="Direct business email, WhatsApp, Credly digital badges and project enquiry form.">
 <meta property="og:url" content="https://erastusnyoike.github.io/contact/">
 <meta property="og:image" content="https://erastusnyoike.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact &amp; Verification | Erastus Gitau Nyoike, MScFE">
+<meta name="twitter:title" content="Contact &amp; Verification | Erastus Nyoike, MScFE">
 <meta name="twitter:description" content="Direct business email, WhatsApp, Credly digital badges and project enquiry form.">
 <meta name="twitter:image" content="https://erastusnyoike.github.io/og-image.png">
 <link rel="canonical" href="https://erastusnyoike.github.io/contact/">
@@ -27,7 +27,7 @@
 {"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Home","item":"https://erastusnyoike.github.io/"},
 {"@type":"ListItem","position":2,"name":"Contact","item":"https://erastusnyoike.github.io/contact/"}]},
-{"@type":"ContactPage","@id":"https://erastusnyoike.github.io/contact/#page","url":"https://erastusnyoike.github.io/contact/","name":"Contact & Verification — Erastus Gitau Nyoike","isPartOf":{"@id":"https://erastusnyoike.github.io/#site"},"mainEntity":{"@id":"https://erastusnyoike.github.io/#person"}}]}
+{"@type":"ContactPage","@id":"https://erastusnyoike.github.io/contact/#page","url":"https://erastusnyoike.github.io/contact/","name":"Contact & Verification — Erastus Nyoike","isPartOf":{"@id":"https://erastusnyoike.github.io/#site"},"mainEntity":{"@id":"https://erastusnyoike.github.io/#person"}}]}
 </script>
 </head>
 <body>
@@ -35,7 +35,7 @@
 
 <header class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="/"><span class="brand-mark">EN</span><span>Erastus G. Nyoike<small>MScFE · FINANCIAL ENGINEER</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark">EN</span><span>Erastus Nyoike<small>MScFE · FINANCIAL ENGINEER</small></span></a>
     <nav aria-label="Primary">
       <ul class="nav-links" id="navLinks">
         <li><a href="/">Home</a></li>
@@ -115,6 +115,22 @@
           </div>
         </div>
 
+        <div class="scoping-card" id="scoping-call">
+          <span class="contact-group-label">Global Scheduling</span>
+          <h3>Request a 20-min scoping call</h3>
+          <p>Share your decision question, data readiness, and timeline on a quick video call (Google Meet, Zoom, or WhatsApp). No obligation — exact slot confirmed within 24 hours.</p>
+          <div class="tz-grid">
+            <div><b>East Africa (EAT)</b><span>09:00 – 19:00 Mon–Sat</span></div>
+            <div><b>UK (GMT) / Europe (CET)</b><span>06:00 – 16:00 / 07:00 – 17:00</span></div>
+            <div><b>US East (EST)</b><span>08:00 – 11:00 overlap</span></div>
+            <div><b>Fixed-Scope Starters</b><span><a href="/services/#starter-options">Compare 3 options →</a></span></div>
+          </div>
+          <div class="scoping-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="requestCallBtn">Request a 20-Min Call</button>
+            <a class="btn btn-ghost btn-sm" href="https://wa.me/254742419979?text=Hi%20Erastus%2C%20I%27d%20like%20to%20request%20a%2020-minute%20scoping%20call.%20My%20preferred%20day%2Ftimezone%20is%3A%20" target="_blank" rel="noopener">Quick WhatsApp Slot</a>
+          </div>
+        </div>
+
         <div class="callout mt-3">
           <strong>Privacy &amp; References Policy</strong>
           <p>For personal privacy and data protection, this public site does not expose raw phone numbers, mailing addresses, national ID numbers, student/admission numbers, or referee contact details. Official academic transcripts, diplomas, and professional references are shared directly on request.</p>
@@ -128,6 +144,15 @@
         <input type="text" id="cfName" placeholder="Your name / organisation" required>
         <label for="cfEmail">Email</label>
         <input type="email" id="cfEmail" placeholder="Your email" required>
+        <label for="cfEngagement">Engagement option (optional)</label>
+        <select id="cfEngagement">
+          <option value="">Full project / custom scope</option>
+          <option>20-Min Scoping Call</option>
+          <option>Data Quality &amp; Statistical Audit</option>
+          <option>Model Review &amp; Validation Brief</option>
+          <option>Rapid Scoping &amp; Dashboard Prototype</option>
+          <option>Ongoing Retainer / Research Collaboration</option>
+        </select>
         <label for="cfService">Service area</label>
         <select id="cfService">
           <option value="">Select a service…</option>
@@ -144,7 +169,7 @@
           <option>Other / General enquiry</option>
         </select>
         <label for="cfMsg">Project brief</label>
-        <textarea id="cfMsg" rows="6" placeholder="Briefly describe your project, data, expected outputs and timeline…" required></textarea>
+        <textarea id="cfMsg" rows="6" placeholder="Briefly describe your project, data, expected outputs, preferred timezone/call window, and timeline…" required></textarea>
         <button class="btn btn-gold mt-1" type="submit">Send Enquiry</button>
       </form>
     </div>
@@ -155,17 +180,18 @@
 <footer>
   <div class="container">
     <div class="f-grid">
-      <div><h3>Erastus Gitau Nyoike, MScFE</h3><p style="color:var(--muted);font-size:.86rem">Financial engineer, quantitative analyst and data science professional combining actuarial training, financial engineering and applied analytics for evidence-led decisions.</p></div>
+      <div><h3>Erastus Nyoike, MScFE</h3><p style="color:var(--muted);font-size:.86rem">Financial engineer, quantitative analyst and data science professional combining actuarial training, financial engineering and applied analytics for evidence-led decisions.</p></div>
       <div><h4>Knowledge Base</h4><ul><li><a href="/">Home</a></li><li><a href="/research/">Research &amp; Work</a></li><li><a href="/capstone/">MScFE 690 Capstone</a></li><li><a href="/notes/">Technical Notes</a></li><li><a href="/credentials/">Credentials &amp; Skills</a></li></ul></div>
       <div><h4>Evidence &amp; Services</h4><ul><li><a href="/transcript/">Course-by-Course Transcript</a></li><li><a href="/services/">Advisory Services</a></li><li><a href="/contact/">Contact &amp; Verification</a></li></ul></div>
       <div><h4>Connect</h4><div class="footer-icons"><a class="f-icon" href="mailto:actuarynyoike@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="f-icon wa" href="https://wa.me/254742419979" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></a><a class="f-icon" href="https://linkedin.com/in/erastus-nyoike-97862b2b3/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></svg></a><a class="f-icon" href="https://github.com/erastusnyoike" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a class="f-icon" href="https://www.credly.com/users/erastus-nyoike/badges/credly" target="_blank" rel="noopener" aria-label="Credly badges" title="Credly badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/></svg></a></div><p style="color:var(--muted);font-size:.82rem;margin-top:12px">Juja Town, Kenya (remote-first)</p></div>
     </div>
-    <div class="f-bottom"><span>© <span id="yr"></span> Erastus Gitau Nyoike. All rights reserved.</span></div>
+    <div class="f-bottom"><span>© <span id="yr"></span> Erastus Nyoike. All rights reserved.</span></div>
   </div>
 </footer>
 
 <button type="button" id="toTop" aria-label="Back to top">↑</button>
 <script src="/assets/profile-data.js"></script>
 <script src="/assets/site.js"></script>
+<script src="/assets/chat.js"></script>
 </body>
 </html>

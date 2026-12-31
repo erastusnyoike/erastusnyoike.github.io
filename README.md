@@ -1,4 +1,4 @@
-# Erastus Gitau Nyoike — Professional Website
+# Erastus Nyoike — Professional Website
 
 Cloudflare Pages + GitHub deployment for the professional (not portfolio) website.
 
