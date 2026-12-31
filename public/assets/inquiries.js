@@ -18,6 +18,7 @@ const STATUS_LABELS = {
 let auth = null;
 let googleProvider = null;
 let currentUser = null;
+let backendEnabled = true;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -40,10 +41,52 @@ function formatDate(raw) {
   }
 }
 
+function applyStaticFallbackMode() {
+  backendEnabled = false;
+  const portal = document.getElementById("client-portal");
+  if (portal) portal.classList.add("hidden");
+  const formDesc = document.querySelector("#contactForm > p");
+  if (formDesc) {
+    formDesc.textContent =
+      "Completing this form opens your email client with your project brief pre-filled, or you can message directly on WhatsApp.";
+  }
+}
+
+function openBriefInEmailChooser(payload, refId) {
+  if (typeof window.EGN_OPEN_EMAIL_CHOOSER !== "function") return;
+  const subjectLabel = payload.engagement
+    ? `${payload.engagement} (${payload.service})`
+    : payload.service;
+  const subject = `Project Enquiry: ${subjectLabel} — from ${payload.name}`;
+  const body =
+    (refId ? `Reference: #${refId}\n` : "") +
+    `Name: ${payload.name}\nEmail: ${payload.email}\n` +
+    (payload.engagement ? `Engagement Option: ${payload.engagement}\n` : "") +
+    `Service: ${payload.service}\n\n${payload.message}`;
+  window.EGN_OPEN_EMAIL_CHOOSER("actuarynyoike@gmail.com", subject, body, {
+    title: refId ? "Send a copy via email" : "Send your project brief",
+    desc: refId
+      ? "Your enquiry is saved. Optionally send a copy through your email app as well."
+      : "Your enquiry is ready. Choose your preferred email service below to open it pre-filled.",
+    copyText: `Subject: ${subject}\n\n${body}`,
+    copyLabel: payload.engagement === "20-Min Scoping Call" ? "Copy Call Request" : "Copy Project Brief",
+    toastMsg: "Project brief copied to clipboard."
+  });
+}
+
 async function ensureAuth() {
   if (auth) return auth;
   const res = await fetch("/api/auth-config", { cache: "no-store" });
+  if (res.status === 503 || res.status === 404) {
+    applyStaticFallbackMode();
+    return null;
+  }
   if (!res.ok) throw new Error("Sign-in is currently unavailable.");
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    applyStaticFallbackMode();
+    return null;
+  }
   const config = await res.json();
   const app = getApps().length ? getApp() : initializeApp(config);
   auth = getAuth(app);
@@ -106,6 +149,11 @@ function bindContactForm() {
       return;
     }
 
+    if (!backendEnabled) {
+      openBriefInEmailChooser(payload, null);
+      return;
+    }
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting…";
@@ -118,6 +166,11 @@ function bindContactForm() {
         headers,
         body: JSON.stringify(payload)
       });
+      if (res.status === 503) {
+        applyStaticFallbackMode();
+        openBriefInEmailChooser(payload, null);
+        return;
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || "Unable to submit your enquiry right now.");
@@ -127,24 +180,7 @@ function bindContactForm() {
       const emailLink = el("button", "btn btn-ghost btn-sm", "Also open in email app");
       emailLink.type = "button";
       emailLink.addEventListener("click", () => {
-        if (typeof window.EGN_OPEN_EMAIL_CHOOSER === "function") {
-          const subjectLabel = payload.engagement
-            ? `${payload.engagement} (${payload.service})`
-            : payload.service;
-          const subject = `Project Enquiry: ${subjectLabel} — from ${payload.name}`;
-          const body =
-            `Reference: #${refId || ""}\n` +
-            `Name: ${payload.name}\nEmail: ${payload.email}\n` +
-            (payload.engagement ? `Engagement Option: ${payload.engagement}\n` : "") +
-            `Service: ${payload.service}\n\n${payload.message}`;
-          window.EGN_OPEN_EMAIL_CHOOSER("actuarynyoike@gmail.com", subject, body, {
-            title: "Send a copy via email",
-            desc: "Your enquiry is saved. Optionally send a copy through your email app as well.",
-            copyText: `Subject: ${subject}\n\n${body}`,
-            copyLabel: "Copy Project Brief",
-            toastMsg: "Project brief copied to clipboard."
-          });
-        }
+        openBriefInEmailChooser(payload, refId);
       });
 
       const savedNote = refId
@@ -451,6 +487,7 @@ function bindPortalButtons() {
       }
       try {
         const instance = await ensureAuth();
+        if (!instance) return;
         await signInWithPopup(instance, googleProvider);
       } catch (err) {
         if (authMsg) {
@@ -471,6 +508,7 @@ function bindPortalButtons() {
     signOutBtn.addEventListener("click", async () => {
       try {
         const instance = await ensureAuth();
+        if (!instance) return;
         await signOut(instance);
       } catch {}
     });
