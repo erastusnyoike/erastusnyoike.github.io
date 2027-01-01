@@ -1,5 +1,5 @@
 # Erastus Nyoike — Professional Knowledge Platform
-Canonical site: https://erastusnyoike.github.io/
+Canonical site: https://erastusnyoike-github-io.actuarynyoike.workers.dev/
 
 ## Identity
 Erastus Nyoike is a Kenya-based Financial Engineer, Actuarial Scientist and Data Scientist in Juja Town, Kenya (EAT, UTC+3), working remote-first with clients globally.

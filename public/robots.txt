@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://erastusnyoike.github.io/sitemap.xml
+Sitemap: https://erastusnyoike-github-io.actuarynyoike.workers.dev/sitemap.xml

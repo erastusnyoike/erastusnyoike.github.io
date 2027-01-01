@@ -106,7 +106,7 @@ for (const route of [
   "/services/",
   "/contact/",
 ]) {
-  const expected = `https://erastusnyoike.github.io${route}`;
+  const expected = `https://erastusnyoike-github-io.actuarynyoike.workers.dev${route}`;
   if (!sitemap.includes(`<loc>${expected}</loc>`)) {
     fail(`sitemap.xml missing ${expected}`);
   }

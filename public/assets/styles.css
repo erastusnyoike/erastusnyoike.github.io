@@ -418,7 +418,7 @@ body.view-only img{-webkit-user-drag:none;user-drag:none}
 @media print{
   body.view-only>*{display:none!important}
   body.view-only::before{
-    content:"This record is view-only online and cannot be printed or exported as PDF. Official copies are available upon verified request via erastusnyoike.github.io/contact/.";
+    content:"This record is view-only online and cannot be printed or exported as PDF. Official copies are available upon verified request via erastusnyoike-github-io.actuarynyoike.workers.dev/contact/.";
     display:block;padding:48px 24px;text-align:center;font-family:sans-serif;font-size:15px;color:#111;background:#fff;
   }
 }

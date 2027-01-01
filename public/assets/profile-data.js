@@ -14,7 +14,7 @@ window.EGN_PROFILE = {
     credlyAdslBadge: "https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459",
     linkedin: "https://linkedin.com/in/erastus-nyoike-97862b2b3/",
     github: "https://github.com/erastusnyoike",
-    siteUrl: "https://erastusnyoike.github.io/"
+    siteUrl: "https://erastusnyoike-github-io.actuarynyoike.workers.dev/"
   },
   pages: [
     { path: "/", label: "Home" },
