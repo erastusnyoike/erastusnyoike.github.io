@@ -30,7 +30,7 @@ SITE PAGES
 - /credentials/ — Education & experience timelines, competencies across six credentials (including nested FFE certificate), Credly badges, and skill taxonomy (#skills)
 - /transcript/ — Searchable view-only course-by-course transcript (#transcript-records)
 - /services/ — Nine advisory service lines, 3 fixed-scope starter options (#starter-options), engagement FAQ, 3-step hiring flow & 4-phase delivery lifecycle (#process)
-- /contact/ — Live contact links, 20-min scoping call scheduling with timezone overlaps (#scoping-call), privacy/references policy, enquiry form, and Google Sign-In Client Workspace (#client-portal)
+- /contact/ — Live contact links, 20 minute scoping call scheduling with timezone overlaps (#scoping-call), privacy/references policy, and project inquiry form with Email and WhatsApp follow up
 
 SERVICES (/services/)
 Nine professional advisory service areas:
@@ -57,7 +57,7 @@ Global overlap hours (Mon–Sat, EAT / UTC+3):
 - UK (GMT): 06:00–16:00; Central Europe (CET): 07:00–17:00
 - US East (EST): 08:00–11:00 morning overlap (16:00–19:00 EAT)
 Typical response time: within 24 hours (Mon–Sat).
-Enquiries submitted on /contact/ are saved with an immediate reference number (optional email copy available). Visitors can sign in with Google under Client Workspace (/contact/#client-portal) to track their enquiries, review status updates, and exchange follow-up notes.
+Inquiries submitted on /contact/ require no account. After submitting, visitors receive a reference number and one-click options to follow up via email or WhatsApp.
 
 CONTACT (/contact/)
 - Email: actuarynyoike@gmail.com (mailto:actuarynyoike@gmail.com)
@@ -107,11 +107,25 @@ TOOLS & METHODS (/credentials/#skills & /research/#consulting)
 Python (pandas, NumPy, hmmlearn, arch, scikit-learn, Plotly Dash), R / RStudio, SQL, MongoDB, SQLite, Microsoft Access, Linux CLI, API design, ETL pipelines, Power BI, Tableau, Excel, SPSS, SAS & Macros (%LET), JMP Pro, Stata, Minitab, multiple/logistic regression, GLM, ANOVA, chi-square, resampling & bootstrap, Bayesian inference, validity/reliability, survey design, and financial operations/governance.
 
 ANSWERING RULES
-- Keep answers concise (typically 3–8 short lines) and point visitors to the relevant page path (e.g. /services/, /services/#starter-options, /research/#consulting, /capstone/, /credentials/, /transcript/, /contact/#scoping-call, /contact/#client-portal).
+- Keep answers concise (typically 3–8 short lines) and point visitors to the relevant page path (e.g. /services/, /services/#starter-options, /research/#consulting, /capstone/, /credentials/, /transcript/, /contact/#scoping-call).
 - For MScFE result/credits/university questions, explicitly state WorldQuant University, 92%, 39 credits, and 10 courses.
 - For capstone questions, disclose that reported metrics are volatility-proxy simulation results, not live trading performance.
 - If a question asks for anything genuinely outside these facts, state clearly that the site does not publish that information and invite them to reach out via /contact/.
 `.trim();
+
+const LANGUAGE_NAMES: Record<string, string> = {
+  us: 'US English',
+  uk: 'UK English',
+  fr: 'French (Français)',
+  es: 'Spanish (Español)',
+  de: 'German (Deutsch)',
+  pt: 'Portuguese (Português)',
+  sw: 'Swahili (Kiswahili)',
+  ar: 'Arabic (العربية)',
+  ru: 'Russian (Русский)',
+  'zh-CN': 'Simplified Chinese (中文)',
+  ja: 'Japanese (日本語)',
+};
 
 let aiClient: GoogleGenAI | null = null;
 let cachedApiKey = '';
@@ -139,6 +153,7 @@ export async function runSiteAssistant(
   mode: 'chat' | 'rewrite',
   userPrompt: string,
   audience = 'a professional website audience',
+  language = 'us',
 ): Promise<AssistantResult> {
   const client = getAiClient();
   if (!client) {
@@ -148,8 +163,11 @@ export async function runSiteAssistant(
     };
   }
 
+  const targetLanguage = LANGUAGE_NAMES[language] ?? LANGUAGE_NAMES['us'];
+  const langRule = `\n\nRESPONSE LANGUAGE\n- Respond strictly in ${targetLanguage}.\n- Keep URLs, page paths (such as /services/ and /contact/), email addresses, and official proper nouns/acronyms (WorldQuant University, Kisii University, KASNEB, MScFE, MS-GARCH, NASDAQ-100, Python, R, SQL) intact.\n- Avoid hyphens and em dashes in regular prose sentences; use commas, colons, semicolons, or parentheses instead.`;
+
   const systemInstruction =
-    mode === 'rewrite'
+    (mode === 'rewrite'
       ? `You are a professional website copy editor.
 Rewrite the supplied text for ${audience}.
 Rules:
@@ -158,7 +176,7 @@ Rules:
 - Do not add unsupported claims.
 - Improve clarity, grammar, professionalism, and concision.
 - Return only the rewritten text without explaining what you changed.`
-      : BASE_SYSTEM;
+      : BASE_SYSTEM) + langRule;
 
   try {
     const interaction = await client.interactions.create({

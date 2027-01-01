@@ -127,7 +127,7 @@
           </div>
           <div class="scoping-actions">
             <button type="button" class="btn btn-gold btn-sm" id="requestCallBtn">Request a 20 Min Call</button>
-            <a class="btn btn-ghost btn-sm" href="https://wa.me/254742419979?text=Hi%20Erastus%2C%20I%27d%20like%20to%20request%20a%2020-minute%20scoping%20call.%20My%20preferred%20day%2Ftimezone%20is%3A%20" target="_blank" rel="noopener">Quick WhatsApp Slot</a>
+            <a class="btn btn-ghost btn-sm" id="quickWaSlotBtn" href="https://wa.me/254742419979?text=Hi%20Erastus%2C%20I%27d%20like%20to%20request%20a%2020%20minute%20scoping%20call.%20My%20preferred%20day%2Ftimezone%20is%3A%20" target="_blank" rel="noopener">Quick WhatsApp Slot</a>
           </div>
         </div>
 
@@ -147,26 +147,26 @@
         <label for="cfEngagement">Engagement option (optional)</label>
         <select id="cfEngagement">
           <option value="">Full project / custom scope</option>
-          <option>20 Min Scoping Call</option>
-          <option>Data Quality &amp; Statistical Audit</option>
-          <option>Model Review &amp; Validation Brief</option>
-          <option>Rapid Scoping &amp; Dashboard Prototype</option>
-          <option>Ongoing Retainer / Research Collaboration</option>
+          <option value="20 Min Scoping Call">20 Min Scoping Call</option>
+          <option value="Data Quality &amp; Statistical Audit">Data Quality &amp; Statistical Audit</option>
+          <option value="Model Review &amp; Validation Brief">Model Review &amp; Validation Brief</option>
+          <option value="Rapid Scoping &amp; Dashboard Prototype">Rapid Scoping &amp; Dashboard Prototype</option>
+          <option value="Ongoing Retainer / Research Collaboration">Ongoing Retainer / Research Collaboration</option>
         </select>
         <label for="cfService">Service area</label>
         <select id="cfService">
           <option value="">Select a service…</option>
-          <option>Quantitative Research &amp; Financial Modeling</option>
-          <option>Portfolio Optimization, Derivatives &amp; Hedging</option>
-          <option>Risk Management &amp; Actuarial Consulting</option>
-          <option>Macro Financial &amp; Market Structure Research</option>
-          <option>Machine Learning, Econometrics &amp; AI Solutions</option>
-          <option>Data Engineering, Databases &amp; API Pipelines</option>
-          <option>Data Analytics &amp; Business Intelligence</option>
-          <option>Statistical &amp; Survey Consulting</option>
-          <option>Financial Governance, Accounting, Tax &amp; Training</option>
-          <option>Request References / Official Documents</option>
-          <option>Other / General inquiry</option>
+          <option value="Quantitative Research &amp; Financial Modeling">Quantitative Research &amp; Financial Modeling</option>
+          <option value="Portfolio Optimization, Derivatives &amp; Hedging">Portfolio Optimization, Derivatives &amp; Hedging</option>
+          <option value="Risk Management &amp; Actuarial Consulting">Risk Management &amp; Actuarial Consulting</option>
+          <option value="Macro Financial &amp; Market Structure Research">Macro Financial &amp; Market Structure Research</option>
+          <option value="Machine Learning, Econometrics &amp; AI Solutions">Machine Learning, Econometrics &amp; AI Solutions</option>
+          <option value="Data Engineering, Databases &amp; API Pipelines">Data Engineering, Databases &amp; API Pipelines</option>
+          <option value="Data Analytics &amp; Business Intelligence">Data Analytics &amp; Business Intelligence</option>
+          <option value="Statistical &amp; Survey Consulting">Statistical &amp; Survey Consulting</option>
+          <option value="Financial Governance, Accounting, Tax &amp; Training">Financial Governance, Accounting, Tax &amp; Training</option>
+          <option value="Request References / Official Documents">Request References / Official Documents</option>
+          <option value="Other / General inquiry">Other / General inquiry</option>
         </select>
         <label for="cfMsg">Project brief</label>
         <textarea id="cfMsg" rows="6" placeholder="Briefly describe your project, data, expected outputs, preferred timezone/call window, and timeline…" required></textarea>

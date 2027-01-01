@@ -229,7 +229,24 @@ async function handleChat(request, env) {
       );
     }
 
-    const systemPrompt = mode === "rewrite"
+    const LANGUAGE_NAMES = {
+      us: "US English",
+      uk: "UK English",
+      fr: "French (Français)",
+      es: "Spanish (Español)",
+      de: "German (Deutsch)",
+      pt: "Portuguese (Português)",
+      sw: "Swahili (Kiswahili)",
+      ar: "Arabic (العربية)",
+      ru: "Russian (Русский)",
+      "zh-CN": "Simplified Chinese (中文)",
+      ja: "Japanese (日本語)"
+    };
+    const requestedLang = typeof body?.language === "string" ? body.language.trim() : "us";
+    const targetLanguage = LANGUAGE_NAMES[requestedLang] || LANGUAGE_NAMES.us;
+    const langRule = `\n\nRESPONSE LANGUAGE\n- Respond strictly in ${targetLanguage}.\n- Keep URLs, page paths (such as /services/ and /contact/), email addresses, and official proper nouns/acronyms (WorldQuant University, Kisii University, KASNEB, MScFE, MS-GARCH, NASDAQ-100, Python, R, SQL) intact.\n- Avoid hyphens and em dashes in regular prose sentences; use commas, colons, semicolons, or parentheses instead.`;
+
+    const systemPrompt = (mode === "rewrite"
       ? `
 You are a professional website copy editor.
 
@@ -244,11 +261,26 @@ Rules:
 - Return only the rewritten text.
 - Do not explain what you changed.
 `
-      : BASE_SYSTEM;
+      : BASE_SYSTEM) + langRule;
 
     const userPrompt = mode === "rewrite"
       ? rewriteText
       : message;
+
+    if (!env || !env.AI || typeof env.AI.run !== "function") {
+      return new Response(
+        JSON.stringify({
+          error: "Live AI assistant is not configured on this deployment."
+        }),
+        {
+          status: 503,
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+          }
+        }
+      );
+    }
 
     const result = await env.AI.run(
       "@cf/google/gemma-4-26b-a4b-it",

@@ -290,10 +290,13 @@ app.all('/api/chat', async (req: Request, res: Response) => {
     }
   }
 
+  const language = typeof body.language === 'string' ? body.language.trim().slice(0, 16) : 'us';
+
   const result = await runSiteAssistant(
     mode,
     mode === 'rewrite' ? rewriteText : message,
     audience,
+    language,
   );
 
   if (result.status !== 200 || !result.answer) {
