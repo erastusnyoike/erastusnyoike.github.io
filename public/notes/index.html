@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Technical Notes | Erastus Nyoike, MScFE</title>
-<meta name="description" content="Concise quantitative finance and risk-analytics notes by Erastus Nyoike covering HMM/MS-GARCH regime detection, causal walk-forward validation, and tail-risk reporting with VaR and Expected Shortfall.">
+<meta name="description" content="Concise quantitative finance and risk-analytics notes by Erastus Nyoike covering HMM/MS-GARCH regime detection, causal walk forward validation, and tail risk reporting with VaR and Expected Shortfall.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0a0f1e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Technical Notes | Erastus Nyoike, MScFE">
-<meta property="og:description" content="Practical notes on regime-switching volatility, avoiding look-ahead bias, and tail-risk reporting beyond Sharpe.">
+<meta property="og:description" content="Practical notes on regime switching volatility, avoiding look ahead bias, and tail risk reporting beyond Sharpe.">
 <meta property="og:url" content="https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/">
 <meta property="og:image" content="https://erastusnyoike-github-io.actuarynyoike.workers.dev/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Technical Notes | Erastus Nyoike, MScFE">
-<meta name="twitter:description" content="Practical notes on regime-switching volatility, avoiding look-ahead bias, and tail-risk reporting beyond Sharpe.">
+<meta name="twitter:description" content="Practical notes on regime switching volatility, avoiding look ahead bias, and tail risk reporting beyond Sharpe.">
 <meta name="twitter:image" content="https://erastusnyoike-github-io.actuarynyoike.workers.dev/og-image.png">
 <link rel="canonical" href="https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0f1e'/><text x='32' y='42' font-size='28' font-family='Georgia' fill='%23d9a441' text-anchor='middle'>EN</text></svg>">
@@ -28,7 +28,7 @@
 {"@type":"ListItem","position":1,"name":"Home","item":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/"},
 {"@type":"ListItem","position":2,"name":"Research","item":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/research/"},
 {"@type":"ListItem","position":3,"name":"Technical Notes","item":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/"}]},
-{"@type":"CollectionPage","@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/#page","url":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/","name":"Technical Notes — Erastus Nyoike","isPartOf":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#site"},"author":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#person"},"hasPart":[
+{"@type":"CollectionPage","@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/#page","url":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/","name":"Technical Notes | Erastus Nyoike","isPartOf":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#site"},"author":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#person"},"hasPart":[
 {"@type":"TechArticle","headline":"Why Static Short-Volatility Strategies Break Across Market Regimes","author":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#person"},"datePublished":"2026-12-29","url":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/#regime-breaks"},
 {"@type":"TechArticle","headline":"Avoiding Look-Ahead Bias and Label Switching in Regime-Switching Models","author":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#person"},"datePublished":"2026-12-29","url":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/#causal-filtering"},
 {"@type":"TechArticle","headline":"Reporting Tail Risk Beyond Sharpe: VaR, Expected Shortfall and Stress Testing","author":{"@id":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/#person"},"datePublished":"2026-12-29","url":"https://erastusnyoike-github-io.actuarynyoike.workers.dev/notes/#tail-risk"}]}]}
@@ -59,7 +59,7 @@
     <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/research/">Research</a><span>/</span><span>Technical Notes</span></div>
     <span class="eyebrow">Methodological Notes</span>
     <h1>Short notes on quantitative research &amp; risk</h1>
-    <p class="lead">Concise practitioner notes documenting modelling assumptions, validation discipline, and risk-reporting practices drawn from graduate research and applied analytics work.</p>
+    <p class="lead">Concise practitioner notes documenting modeling assumptions, validation discipline, and risk reporting practices drawn from graduate research and applied analytics work.</p>
     <div class="page-hero-actions">
       <a class="btn btn-gold" href="/capstone/">Read MScFE 690 Capstone</a>
       <a class="btn btn-ghost" href="/research/">Explore Applied Studies</a>
@@ -72,20 +72,20 @@
     <div class="grid grid-3 mb-3">
       <a class="card nav-card" href="#regime-breaks">
         <span class="tag gold">Volatility &amp; Regimes</span>
-        <h3>Why static short-volatility breaks across regimes</h3>
-        <p>Comparing stationary volatility assumptions with 3-state HMM and MS-GARCH(1,1) switching logic.</p>
+        <h3>Why static short volatility breaks across regimes</h3>
+        <p>Comparing stationary volatility assumptions with 3 state HMM and MS-GARCH(1,1) switching logic.</p>
         <span class="card-link">Read note →</span>
       </a>
       <a class="card nav-card" href="#causal-filtering">
         <span class="tag">Validation Discipline</span>
-        <h3>Avoiding look-ahead bias &amp; label switching</h3>
-        <p>Filtered vs. smoothed probabilities, walk-forward windows, and disclosing random-seed sensitivity.</p>
+        <h3>Avoiding look ahead bias &amp; label switching</h3>
+        <p>Filtered vs. smoothed probabilities, walk forward windows, and disclosing random seed sensitivity.</p>
         <span class="card-link">Read note →</span>
       </a>
       <a class="card nav-card" href="#tail-risk">
         <span class="tag">Risk Management</span>
         <h3>Reporting tail risk beyond Sharpe</h3>
-        <p>Why 22-day 99% VaR, Expected Shortfall, and Monte Carlo stress tests belong next to return ratios.</p>
+        <p>Why 22 day 99% VaR, Expected Shortfall, and Monte Carlo stress tests belong next to return ratios.</p>
         <span class="card-link">Read note →</span>
       </a>
     </div>
@@ -93,41 +93,41 @@
     <div class="prose" style="max-width:860px;display:grid;gap:28px">
       <article class="card" id="regime-breaks" style="padding:32px">
         <span class="tag gold">Note 01 · Options &amp; Market Regimes</span>
-        <h2 style="margin-top:4px;font-size:1.5rem">Why Static Short-Volatility Strategies Break Across Market Regimes</h2>
-        <p>Short-volatility strategies earn steady carry during calm markets, which makes historical averages look deceptively smooth. The structural weakness is convexity: models that assume stationary variance—such as textbook Black-Scholes inputs applied uniformly across time—systematically underprice abrupt shifts in correlation, skew, and realized volatility.</p>
-        <p>In our <a href="/capstone/">MScFE 690 capstone study</a> on the NASDAQ-100 (NDX/VXN, 2015–2026), modelling returns, 20-day realized volatility, and Mahalanobis turbulence with a <strong>3-state Gaussian Hidden Markov Model</strong> paired with <strong>MS-GARCH(1,1) with Student-t innovations</strong> highlighted an important dynamic: both Bull and Bear states exhibited 98.2% daily persistence, and transitions passed through an intermediate “Normal” regime rather than jumping directly from Bull to Bear.</p>
-        <p>That transitional state creates a practical de-risking window. In simulation, switching exposure between Short Iron Condors (Bull/Normal) and Long Gamma / Long VXN hedges (Bear) separated baseline volatility harvesting (81.47% of P&amp;L) from regime-timing alpha (18.53%). As with all backtests, those numbers illustrate model mechanics—not live trading guarantees.</p>
+        <h2 style="margin-top:4px;font-size:1.5rem">Why Static Short Volatility Strategies Break Across Market Regimes</h2>
+        <p>Short volatility strategies earn steady carry during calm markets, which makes historical averages look deceptively smooth. The structural weakness is convexity: models that assume stationary variance (such as textbook Black-Scholes inputs applied uniformly across time) systematically underprice abrupt shifts in correlation, skew, and realized volatility.</p>
+        <p>In our <a href="/capstone/">MScFE 690 capstone study</a> on the NASDAQ-100 (NDX/VXN, 2015–2026), modeling returns, 20 day realized volatility, and Mahalanobis turbulence with a <strong>3 state Gaussian Hidden Markov Model</strong> paired with <strong>MS-GARCH(1,1) with Student-t innovations</strong> highlighted an important dynamic: both Bull and Bear states exhibited 98.2% daily persistence, and transitions passed through an intermediate “Normal” regime rather than jumping directly from Bull to Bear.</p>
+        <p>That transitional state creates a practical derisking window. In simulation, switching exposure between Short Iron Condors (Bull/Normal) and Long Gamma / Long VXN hedges (Bear) separated baseline volatility harvesting (81.47% of P&amp;L) from regime timing alpha (18.53%). As with all backtests, those numbers illustrate model mechanics, not live trading guarantees.</p>
       </article>
 
       <article class="card" id="causal-filtering" style="padding:32px">
         <span class="tag">Note 02 · Econometrics &amp; Backtesting</span>
-        <h2 style="margin-top:4px;font-size:1.5rem">Avoiding Look-Ahead Bias and Label Switching in Regime-Switching Models</h2>
+        <h2 style="margin-top:4px;font-size:1.5rem">Avoiding Look Ahead Bias and Label Switching in Regime Switching Models</h2>
         <p>Two subtle errors routinely invalidate published Hidden Markov Model backtests before they ever touch live data:</p>
         <ul>
           <li><strong>Using smoothed instead of filtered probabilities:</strong> Standard HMM smoothing (<code>predict_proba</code> over a full sample) conditions every timestamp <em>t</em> on future observations up to <em>T</em>. Trading decisions must rely strictly on causal filtered probabilities that only see information available at or before <em>t</em>.</li>
-          <li><strong>Ignoring label switching across rolling windows:</strong> Unsupervised HMM fitting assigns integer state IDs arbitrarily on each refit. State “0” might be Bull in one walk-forward window and Bear in the next. Mapping states deterministically—for example, by sorting estimated volatility or mean return ascending—is essential for coherent strategy rules.</li>
-          <li><strong>Hiding random-seed sensitivity:</strong> Expectation-Maximization (EM) converges to local optima depending on initialization. Reporting the dispersion across seeds (in MScFE 690, sensitivity ranged from 19.68 to 32.67) protects decision-makers from mistaking a lucky initialization for structural edge.</li>
+          <li><strong>Ignoring label switching across rolling windows:</strong> Unsupervised HMM fitting assigns integer state IDs arbitrarily on each refit. State “0” might be Bull in one walk forward window and Bear in the next. Mapping states deterministically (for example, by sorting estimated volatility or mean return ascending) is essential for coherent strategy rules.</li>
+          <li><strong>Hiding random seed sensitivity:</strong> Expectation Maximization (EM) converges to local optima depending on initialization. Reporting the dispersion across seeds (in MScFE 690, sensitivity ranged from 19.68 to 32.67) protects decision makers from mistaking a lucky initialization for structural edge.</li>
         </ul>
-        <p>Walk-forward out-of-sample evaluation with explicit transaction costs and documented limitations takes extra effort, yet it is the minimum bar for reproducible quantitative research.</p>
+        <p>Walk forward out of sample evaluation with explicit transaction costs and documented limitations takes extra effort, yet it is the minimum bar for reproducible quantitative research.</p>
       </article>
 
       <article class="card" id="tail-risk" style="padding:32px">
         <span class="tag">Note 03 · Risk &amp; Actuarial Practice</span>
         <h2 style="margin-top:4px;font-size:1.5rem">Reporting Tail Risk Beyond Sharpe: VaR, Expected Shortfall and Stress Testing</h2>
-        <p>Summary ratios like Sharpe and Sortino reward smooth equity curves, which makes them notoriously blind to low-frequency, high-severity losses—especially for option-selling payoffs and skewed credit portfolios.</p>
-        <p>Robust risk reporting pairs return metrics with forward-looking downside measures:</p>
+        <p>Summary ratios like Sharpe and Sortino reward smooth equity curves, which makes them notoriously blind to low frequency, high severity losses, especially for option selling payoffs and skewed credit portfolios.</p>
+        <p>Robust risk reporting pairs return metrics with forward looking downside measures:</p>
         <ul>
-          <li><strong>Value at Risk (VaR):</strong> Estimates the loss threshold exceeded with a chosen probability over a fixed horizon (e.g., 99% over 22 trading days). It defines the boundary of the tail—not how severe losses become beyond it.</li>
+          <li><strong>Value at Risk (VaR):</strong> Estimates the loss threshold exceeded with a chosen probability over a fixed horizon (e.g., 99% over 22 trading days). It defines the boundary of the tail, not how severe losses become beyond it.</li>
           <li><strong>Expected Shortfall (ES / CVaR):</strong> Measures the average loss <em>conditional</em> on breaching VaR, capturing tail severity coherently where VaR falls short.</li>
-          <li><strong>Monte Carlo stress testing:</strong> Simulating regime-aware paths reveals how compounding shocks affect drawdown capacity. In our MScFE 690 simulation, strong risk-adjusted ratios coexisted with a 22-day 99% VaR of <strong>−20.04%</strong> and Expected Shortfall of <strong>−23.50%</strong>—a clear reminder that dynamic hedging reduces, but never eliminates, extreme tail risk.</li>
+          <li><strong>Monte Carlo stress testing:</strong> Simulating regime aware paths reveals how compounding shocks affect drawdown capacity. In our MScFE 690 simulation, strong risk adjusted ratios coexisted with a 22 day 99% VaR of <strong>−20.04%</strong> and Expected Shortfall of <strong>−23.50%</strong>, a clear reminder that dynamic hedging reduces, but never eliminates, extreme tail risk.</li>
         </ul>
-        <p>Whether reviewing an options book, an insurance portfolio, or a SACCO balance sheet, pairing headline performance with transparent tail-risk limits keeps capital decisions grounded in reality.</p>
+        <p>Whether reviewing an options book, an insurance portfolio, or a SACCO balance sheet, pairing headline performance with transparent tail risk limits keeps capital decisions grounded in reality.</p>
       </article>
     </div>
 
     <div class="callout neutral mt-3" style="max-width:860px">
       <strong>Disclosure</strong>
-      <p>These notes are educational and methodological reflections based on academic research and quantitative risk practice. They do not constitute financial or investment advice. For bespoke modelling or review, visit <a href="/services/">Services</a> or <a href="/contact/">Contact</a>.</p>
+      <p>These notes are educational and methodological reflections based on academic research and quantitative risk practice. They do not constitute financial or investment advice. For bespoke modeling or review, visit <a href="/services/">Services</a> or <a href="/contact/">Contact</a>.</p>
     </div>
   </div>
 </section>
@@ -136,10 +136,10 @@
 <footer>
   <div class="container">
     <div class="f-grid">
-      <div><h3>Erastus Nyoike, MScFE</h3><p style="color:var(--muted);font-size:.86rem">Financial engineer, quantitative analyst and data science professional combining actuarial training, financial engineering and applied analytics for evidence-led decisions.</p></div>
+      <div><h3>Erastus Nyoike, MScFE</h3><p style="color:var(--muted);font-size:.86rem">Financial engineer, quantitative analyst and data science professional combining actuarial training, financial engineering and applied analytics for evidence led decisions.</p></div>
       <div><h4>Knowledge Base</h4><ul><li><a href="/">Home</a></li><li><a href="/research/">Research &amp; Work</a></li><li><a href="/capstone/">MScFE 690 Capstone</a></li><li><a href="/notes/">Technical Notes</a></li><li><a href="/credentials/">Credentials &amp; Skills</a></li></ul></div>
-      <div><h4>Evidence &amp; Services</h4><ul><li><a href="/transcript/">Course-by-Course Transcript</a></li><li><a href="/services/">Advisory Services</a></li><li><a href="/contact/">Contact &amp; Verification</a></li></ul></div>
-      <div><h4>Connect</h4><div class="footer-icons"><a class="f-icon" href="mailto:actuarynyoike@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="f-icon wa" href="https://wa.me/254742419979" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></a><a class="f-icon" href="https://linkedin.com/in/erastus-nyoike-97862b2b3/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></svg></a><a class="f-icon" href="https://github.com/erastusnyoike" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a class="f-icon" href="https://www.credly.com/users/erastus-nyoike/badges/credly" target="_blank" rel="noopener" aria-label="Credly badges" title="Credly badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/></svg></a></div><p style="color:var(--muted);font-size:.82rem;margin-top:12px">Juja Town, Kenya (remote-first)</p></div>
+      <div><h4>Evidence &amp; Services</h4><ul><li><a href="/transcript/">Course by Course Transcript</a></li><li><a href="/services/">Advisory Services</a></li><li><a href="/contact/">Contact &amp; Verification</a></li></ul></div>
+      <div><h4>Connect</h4><div class="footer-icons"><a class="f-icon" href="mailto:actuarynyoike@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="f-icon wa" href="https://wa.me/254742419979" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></a><a class="f-icon" href="https://linkedin.com/in/erastus-nyoike-97862b2b3/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></svg></a><a class="f-icon" href="https://github.com/erastusnyoike" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a class="f-icon" href="https://www.credly.com/users/erastus-nyoike/badges/credly" target="_blank" rel="noopener" aria-label="Credly badges" title="Credly badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/></svg></a></div><p style="color:var(--muted);font-size:.82rem;margin-top:12px">Juja Town, Kenya (remote first)</p></div>
     </div>
     <div class="f-bottom"><span>© <span id="yr"></span> Erastus Nyoike. All rights reserved.</span></div>
   </div>

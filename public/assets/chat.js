@@ -1,4 +1,4 @@
-/* Website AI Assistant — uses /api/chat (server-side Gemini or Cloudflare Workers AI) with verified local KB fallback. */
+/* Website AI Assistant: uses /api/chat (server-side Gemini or Cloudflare Workers AI) with verified local KB fallback. */
 (function () {
   "use strict";
 
@@ -8,19 +8,19 @@
     {
       match: /\b(how to hire|hire|hiring|engage|engagement|start a project|work with|process|proposal|scoping|starter|retainer|turnaround|response time|pricing|cost|rate|fee|call|schedule|book)\b/i,
       answer:
-        "How to engage Erastus (remote-first from Juja Town, Kenya, EAT / UTC+3):\n" +
-        "1. 20-min scoping call (or pick a fixed-scope starter option) — clarify the decision question, available data, and deliverables.\n" +
-        "2. Fixed-price proposal — agree scope, timeline, and fee (retainers and collaborations also available).\n" +
-        "3. Delivery & handover training — executed across Discover → Model → Validate → Deliver.\n\n" +
-        "Fixed-scope starters (/services/#starter-options): Data Quality & Statistical Audit (5–7 days), Model Review & Validation Brief (1–2 weeks), and Rapid Scoping & Dashboard Prototype (1–2 weeks). Typical response time: within 24 hours (Mon–Sat).",
-      link: { href: "/contact/?call=scoping#scoping-call", label: "Request a 20-Min Call" }
+        "How to engage Erastus (remote first from Juja Town, Kenya, EAT / UTC+3):\n" +
+        "1. 20 min scoping call (or pick a fixed scope starter option): clarify the decision question, available data, and deliverables.\n" +
+        "2. Fixed price proposal: agree scope, timeline, and fee (retainers and collaborations also available).\n" +
+        "3. Delivery & handover training: executed across Discover → Model → Validate → Deliver.\n\n" +
+        "Fixed scope starters (/services/#starter-options): Data Quality & Statistical Audit (5–7 days), Model Review & Validation Brief (1–2 weeks), and Rapid Scoping & Dashboard Prototype (1–2 weeks). Typical response time: within 24 hours (Mon–Sat).",
+      link: { href: "/contact/?call=scoping#scoping-call", label: "Request a 20 Min Call" }
     },
     {
       match: /\b(case theme|case themes|anonymized)\b/i,
       answer:
         "Six anonymized independent consulting case themes (#consulting):\n" +
-        "1. Bank Churn Binary Classification (R, Python — logistic regression, ROC/PR)\n" +
-        "2. Internal Audit Compliance Analytics — Procurement Cards (Excel, SQL)\n" +
+        "1. Bank Churn Binary Classification (R, Python: logistic regression, ROC/PR)\n" +
+        "2. Internal Audit Compliance Analytics: Procurement Cards (Excel, SQL)\n" +
         "3. Capital Budgeting, Financial Data Integrity & Investor Reporting (Excel, DCF)\n" +
         "4. Biostatistics & Clinical Outcomes Analysis (R, SPSS, SAS)\n" +
         "5. Survey, Validity & Reliability Analytics (SPSS, R)\n" +
@@ -32,10 +32,10 @@
       match: /\b(service|services|offer|advisory|consult)\b/i,
       answer:
         "Erastus offers nine advisory service lines:\n" +
-        "1. Quantitative Research & Financial Modelling\n" +
+        "1. Quantitative Research & Financial Modeling\n" +
         "2. Portfolio Optimization, Derivatives & Hedging\n" +
         "3. Risk Management & Actuarial Consulting\n" +
-        "4. Macro-Financial & Market Structure Research\n" +
+        "4. Macro Financial & Market Structure Research\n" +
         "5. Machine Learning, Econometrics & AI Solutions\n" +
         "6. Data Engineering, Databases & API Pipelines\n" +
         "7. Data Analytics & Business Intelligence\n" +
@@ -47,9 +47,9 @@
       match: /\b(capstone|690|option|options|volatility|ndx|nasdaq|hmm|garch|vxn|sharpe|sortino|var|expected shortfall|drawdown|monte carlo)\b/i,
       answer:
         "MScFE 690 Capstone: \"Effect of Market Regime on Option Volatility: Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX)\" (Group 17850, Nov 2026, graded 100%).\n" +
-        "Methods: 3-state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk-forward OOS (Oct 2024 – Sep 2026), and 1,000-path 22-day Monte Carlo stress testing.\n" +
-        "Reported volatility-proxy simulation metrics (not live trading performance): 98.2% daily persistence, 18.53% timing attribution (81.47% volatility harvesting), −2.1% MaxDD, 10.9% CAGR, 22-day 99% VaR −20.04%, ES −23.50%, seed sensitivity 19.68–32.67.",
-      link: { href: "/capstone/", label: "Read Capstone (View-Only)" }
+        "Methods: 3 state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk forward OOS (Oct 2024 – Sep 2026), and 1,000 path 22 day Monte Carlo stress testing.\n" +
+        "Reported volatility proxy simulation metrics (not live trading performance): 98.2% daily persistence, 18.53% timing attribution (81.47% volatility harvesting), −2.1% MaxDD, 10.9% CAGR, 22-day 99% VaR −20.04%, ES −23.50%, seed sensitivity 19.68–32.67.",
+      link: { href: "/capstone/", label: "Read Capstone (View Only)" }
     },
     {
       match: /\b(credential|credentials|degree|education|qualif|cert|certificate|badge|credly|worldquant|wqu|kisii|kasneb|cifa|csia|chegg|accenture|forage|foundation|mscfe|actuarial)\b/i,
@@ -67,7 +67,7 @@
     {
       match: /\b(transcript|course|courses|grade|grades|gpa|average|record|academic|marks|credit|credits)\b/i,
       answer:
-        "The course-by-course transcript is published view-only online on /transcript/:\n" +
+        "The course by course transcript is published view only online on /transcript/:\n" +
         "• Kisii University (BSc Actuarial Science): 42 recorded courses (Year 1 avg 74.14%, Year 2 66.86% cum 70.50%, Year 3 66.29% cum 69.10%; Year 4 confirmed by degree award).\n" +
         "• WorldQuant University (MScFE): 10 courses, 39 credits, 92% cumulative average (FFE 94%, Capstone 100%).\n" +
         "• KASNEB CSIA Part One (CIFA): 6 prescribed papers (SA11–SA23) completed.\n\n" +
@@ -87,15 +87,15 @@
       answer:
         "Verified tools & methods:\n" +
         "• Programming & Data: Python (pandas, NumPy, hmmlearn, arch, scikit-learn, Plotly Dash), R / RStudio, SQL, MongoDB, SQLite, Microsoft Access, Linux CLI, REST APIs, ETL pipelines.\n" +
-        "• Stats Suites & BI: Power BI, Tableau, Microsoft Excel (modelling & PivotTables), SPSS, SAS & Macros (%LET), JMP Pro, Stata, Minitab.\n" +
-        "• Core Methods: Econometrics, stochastic modelling, derivatives & hedging, VaR/Expected Shortfall, multiple/logistic regression, GLM, ANOVA, chi-square, resampling & bootstrap, Bayesian inference, validity/reliability, and survey design.",
+        "• Stats Suites & BI: Power BI, Tableau, Microsoft Excel (modeling & PivotTables), SPSS, SAS & Macros (%LET), JMP Pro, Stata, Minitab.\n" +
+        "• Core Methods: Econometrics, stochastic modeling, derivatives & hedging, VaR/Expected Shortfall, multiple/logistic regression, GLM, ANOVA, chi-square, resampling & bootstrap, Bayesian inference, validity/reliability, and survey design.",
       link: { href: "/credentials/#skills", label: "View Full Skill Taxonomy" }
     },
     {
       match: /\b(experience|career|work|employer|job|history|background|bank|sacco|teacher|treasurer|amica|kiiri|cba)\b/i,
       answer:
         "Professional experience:\n" +
-        "• Independent Data & Statistical Analytics Consultant (Mar 2017 – present, remote-first).\n" +
+        "• Independent Data & Statistical Analytics Consultant (Mar 2017 – present, remote first).\n" +
         "• Contract Sales Staff, Commercial Bank of Africa (Aug 2016 – Feb 2017).\n" +
         "• Mathematics & Business Studies Teacher, Kiiri Secondary School (Sep 2014 – Dec 2015).\n" +
         "• Actuarial Intern, Amica Sacco Ltd (May – Jul 2014).\n" +
@@ -105,7 +105,7 @@
     {
       match: /\b(note|notes|look-ahead|label switching|bias|regime|tail risk)\b/i,
       answer:
-        "Technical Notes (/notes/) covers three concise practitioner briefs derived from quantitative modelling:\n" +
+        "Technical Notes (/notes/) covers three concise practitioner briefs derived from quantitative modeling:\n" +
         "1. Why static short-volatility strategies break across market regimes.\n" +
         "2. Avoiding look-ahead bias and label switching in regime-switching models.\n" +
         "3. Reporting tail risk beyond Sharpe using VaR, Expected Shortfall, and Monte Carlo stress testing.",
@@ -114,14 +114,14 @@
     {
       match: /\b(contact|email|mail|whatsapp|phone|reach|location|where|timezone|remote|privacy|reference|references|referee)\b/i,
       answer:
-        "Erastus is based in Juja Town, Kenya (EAT, UTC+3) and works remote-first worldwide. Use the color-coded Email, WhatsApp, LinkedIn, GitHub, and Credly buttons or the enquiry form on /contact/. Typical response time is within 24 hours (Mon–Sat).\n\n" +
+        "Erastus is based in Juja Town, Kenya (EAT, UTC+3) and works remote first worldwide. Use the color coded Email, WhatsApp, LinkedIn, GitHub, and Credly buttons or the inquiry form on /contact/. Typical response time is within 24 hours (Mon–Sat).\n\n" +
         "Privacy: postal address, national ID, student/admission numbers, and referee contacts are omitted from the public site. Official documents and references are shared on request.",
       link: { href: "/contact/", label: "Go to Contact" }
     },
     {
       match: /^(hi|hello|hey|good morning|good afternoon|good evening)\b/i,
       answer:
-        "Hello! I'm the website assistant for Erastus Nyoike, MScFE. Ask about his six credentials, nine advisory services, research & anonymized consulting case themes, MScFE 690 capstone, tools & methods, view-only transcripts, or how to get in touch."
+        "Hello! I'm the website assistant for Erastus Nyoike, MScFE. Ask about his six credentials, nine advisory services, research & anonymized consulting case themes, MScFE 690 capstone, tools & methods, view only transcripts, or how to get in touch."
     }
   ];
 
@@ -134,7 +134,7 @@
     }
     return {
       text:
-        "I can answer questions strictly from verified facts on this site — including Erastus's six credentials, nine advisory services, 8 WQU Lab projects & 6 anonymized consulting case themes, MScFE 690 capstone, tools & methods, transcripts, and contact process. For anything specific to your brief, please reach out via /contact/.",
+        "I can answer questions strictly from verified facts on this site: including Erastus's six credentials, nine advisory services, 8 WQU Lab projects & 6 anonymized consulting case themes, MScFE 690 capstone, tools & methods, transcripts, and contact process. For anything specific to your brief, please reach out via /contact/.",
       link: { href: "/contact/", label: "Ask Directly on Contact" }
     };
   }
@@ -248,7 +248,7 @@
         greeted = true;
         appendMsg(
           "bot",
-          "Hello! I'm the assistant for Erastus Nyoike's website. Ask me about his services, six credentials, research, capstone, tools, or view-only transcript."
+          "Hello! I'm the assistant for Erastus Nyoike's website. Ask me about his services, six credentials, research, capstone, tools, or view only transcript."
         );
       }
       setTimeout(function () { input.focus(); }, 60);

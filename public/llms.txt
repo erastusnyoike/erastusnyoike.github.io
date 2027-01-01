@@ -2,7 +2,7 @@
 Canonical site: https://erastusnyoike-github-io.actuarynyoike.workers.dev/
 
 ## Identity
-Erastus Nyoike is a Kenya-based Financial Engineer, Actuarial Scientist and Data Scientist in Juja Town, Kenya (EAT, UTC+3), working remote-first with clients globally.
+Erastus Nyoike is a Kenya based Financial Engineer, Actuarial Scientist and Data Scientist in Juja Town, Kenya (EAT, UTC+3), working remote first with clients globally.
 
 ## Site Map
 - / — Home: overview, credentials bar, section navigator, featured research, and CTA
@@ -10,14 +10,14 @@ Erastus Nyoike is a Kenya-based Financial Engineer, Actuarial Scientist and Data
 - /capstone/ — Full MScFE 690 monograph ("Effect of Market Regime on Option Volatility", NDX/VXN, Group 17850, 100%)
 - /notes/ — Technical notes on regime-switching volatility, causal validation, and tail-risk reporting (VaR/ES)
 - /credentials/ — Education & experience timelines, competencies across six credentials (including nested FFE certificate), Credly badges, and unified skill taxonomy
-- /transcript/ — Searchable view-only course-by-course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers)
-- /services/ — Nine quantitative advisory service lines, 3 fixed-scope starter options (#starter-options), 3-step hiring flow, and 4-phase delivery lifecycle
-- /contact/ — Direct contact links, 20-min scoping call request with EAT/GMT/CET/EST timezone overlaps (#scoping-call), Credly verification, privacy/references policy, and enquiry form
+- /transcript/ — Searchable view only course by course transcript (42 Kisii courses, 10 WQU courses / 39 credits, 6 KASNEB papers)
+- /services/ — Nine quantitative advisory service lines, 3 fixed scope starter options (#starter-options), 3 step hiring flow, and 4-phase delivery lifecycle
+- /contact/ — Direct contact links, 20 min scoping call request with EAT/GMT/CET/EST timezone overlaps (#scoping-call), Credly verification, privacy/references policy, and inquiry form
 
 ## Education & Verified Credentials
 - MSc Financial Engineering, WorldQuant University, conferred 15 Dec 2026, 92% cumulative average, 39 semester credits, DEAC-accredited & HELC-licensed (https://www.credly.com/badges/ed20c1cd-c480-475b-ab3a-7cdec228c56e).
 - Foundations of Financial Engineering (nested within MScFE), WorldQuant University, 12 Feb 2025, 8 graduate credits, 94% average (https://www.credly.com/badges/e973bd65-bd27-4aa3-b6f5-7d76ae129181).
-- Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end-to-end ML projects, all ≥90%) (https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459).
+- Applied Data Science Lab, WorldQuant University, Sep 2024 (8 end to end ML projects, all ≥90%) (https://www.credly.com/badges/e3a41c46-ff68-4599-9a3d-939df4941459).
 - Excel for Data & Analytics, Chegg Skills for Students, Sep 2024.
 - Data Analytics & Visualization Job Simulation, Accenture North America / Forage, Jul 2024.
 - BSc Actuarial Science, Kisii University, conferred 19 Dec 2014, Second Class Honours (Upper Division).
@@ -25,14 +25,14 @@ Erastus Nyoike is a Kenya-based Financial Engineer, Actuarial Scientist and Data
 
 ## Capstone (MScFE 690)
 Title: Effect of Market Regime on Option Volatility: Building a Dynamic Adaptive Options Trading System for the NASDAQ-100 (NDX).
-Methods: 3-state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk-forward OOS (Oct 2024–Sep 2026), 1,000-path 22-day Monte Carlo stress test.
-Reported findings (volatility-proxy simulation, not live trading performance): Grade 100%, 98.2% daily regime persistence, 18.53% regime-timing attribution (81.47% volatility harvesting), MaxDD -2.1%, CAGR 10.9%, 22-day 99% VaR -20.04%, ES -23.50%. Full simulation ratios (Sharpe 13.535, Sortino 30.964 vs static 3.27) and seed sensitivity (19.68–32.67) are documented with caveats on /capstone/.
+Methods: 3 state Gaussian HMM + MS-GARCH(1,1) with Student-t innovations, strict causal filtering, walk forward OOS (Oct 2024–Sep 2026), 1,000 path 22 day Monte Carlo stress test.
+Reported findings (volatility proxy simulation, not live trading performance): Grade 100%, 98.2% daily regime persistence, 18.53% regime-timing attribution (81.47% volatility harvesting), MaxDD -2.1%, CAGR 10.9%, 22 day 99% VaR -20.04%, ES -23.50%. Full simulation ratios (Sharpe 13.535, Sortino 30.964 vs static 3.27) and seed sensitivity (19.68–32.67) are documented with caveats on /capstone/.
 
 ## Services
-- Quantitative Research & Financial Modelling
+- Quantitative Research & Financial Modeling
 - Portfolio Optimization, Derivatives & Hedging
 - Risk Management & Actuarial Consulting
-- Macro-Financial & Market Structure Research
+- Macro Financial & Market Structure Research
 - Machine Learning, Econometrics & AI Solutions
 - Data Engineering, Databases & API Pipelines
 - Data Analytics & Business Intelligence
@@ -47,4 +47,4 @@ Reported findings (volatility-proxy simulation, not live trading performance): G
 - Credly: https://www.credly.com/users/erastus-nyoike/badges/credly
 
 ## Privacy
-The public site intentionally omits postal/mailing address, national ID, admission/student numbers, KASNEB registration/centre numbers, and professional referee contact details. References and official documents are provided on request.
+The public site intentionally omits postal/mailing address, national ID, admission/student numbers, KASNEB registration/center numbers, and professional referee contact details. References and official documents are provided on request.

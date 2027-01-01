@@ -1,4 +1,4 @@
-/* Enquiry form submission with one-click Email and WhatsApp follow-up (no account required). */
+/* Inquiry form submission with one-click Email and WhatsApp follow-up (no account required). */
 (function () {
   var OWNER_EMAIL = "actuarynyoike@gmail.com";
   var WHATSAPP_NUMBER = "254742419979";
@@ -27,11 +27,11 @@
     var label = payload.engagement
       ? payload.engagement + " (" + payload.service + ")"
       : payload.service;
-    return "Project Enquiry: " + label + " — from " + payload.name;
+    return "Project Inquiry: " + label + " from " + payload.name;
   }
 
   function buildWhatsAppUrl(payload, refId) {
-    var header = "Hi Erastus, I just submitted a project enquiry";
+    var header = "Hi Erastus, I just submitted a project inquiry";
     if (refId) header += " (Ref #" + refId + ")";
     header += ":\n\n";
     var text = header + buildBriefText(payload, null);
@@ -48,10 +48,10 @@
     window.EGN_OPEN_EMAIL_CHOOSER(OWNER_EMAIL, subject, body, {
       title: refId ? "Follow up via email" : "Send your project brief",
       desc: refId
-        ? "Your enquiry is saved. Optionally send a follow-up copy through your email app."
-        : "Your enquiry is ready. Choose your preferred email service below to send it pre-filled.",
+        ? "Your inquiry is saved. Optionally send a follow up copy through your email app."
+        : "Your inquiry is ready. Choose your preferred email service below to send it prefilled.",
       copyText: "Subject: " + subject + "\n\n" + body,
-      copyLabel: payload.engagement === "20-Min Scoping Call" ? "Copy Call Request" : "Copy Project Brief",
+      copyLabel: payload.engagement === "20 Min Scoping Call" ? "Copy Call Request" : "Copy Project Brief",
       toastMsg: "Project brief copied to clipboard."
     });
   }
@@ -89,7 +89,7 @@
     var formDesc = document.querySelector("#contactForm > p");
     if (formDesc) {
       formDesc.textContent =
-        "Complete the form below — no account needed. Submitting prepares your brief for quick follow-up via email or WhatsApp.";
+        "Complete the form below (no account needed). Submitting prepares your brief for quick follow up via email or WhatsApp.";
     }
   }
 
@@ -117,7 +117,7 @@
         name: ((nameInput && nameInput.value) || "").trim(),
         email: ((emailInput && emailInput.value) || "").trim(),
         engagement: ((engSelect && engSelect.value) || "").trim(),
-        service: ((svcSelect && svcSelect.value) || "").trim() || "General enquiry",
+        service: ((svcSelect && svcSelect.value) || "").trim() || "General inquiry",
         message: ((msgInput && msgInput.value) || "").trim()
       };
 
@@ -162,21 +162,21 @@
         }
         var data = await res.json().catch(function () { return {}; });
         if (!res.ok) {
-          throw new Error(data.error || "Unable to submit your enquiry right now.");
+          throw new Error(data.error || "Unable to submit your inquiry right now.");
         }
 
         var refId = data.inquiry && data.inquiry.id ? data.inquiry.id : null;
         var savedNote = refId
-          ? "Thank you — your enquiry (#" + refId + ") has been received. Replies typically arrive within 24 hours (Mon–Sat). You can also follow up below via email or WhatsApp."
-          : "Thank you — your enquiry has been received. Replies typically arrive within 24 hours (Mon–Sat). You can also follow up below via email or WhatsApp.";
+          ? "Thank you; your inquiry (#" + refId + ") has been received. Replies typically arrive within 24 hours (Mon–Sat). You can also follow up below via email or WhatsApp."
+          : "Thank you; your inquiry has been received. Replies typically arrive within 24 hours (Mon–Sat). You can also follow up below via email or WhatsApp.";
 
         showFeedback(feedback, "success", savedNote, createFollowUpActions(payload, refId, false));
         form.reset();
         if (typeof window.EGN_TOAST === "function") {
-          window.EGN_TOAST("Enquiry submitted successfully.");
+          window.EGN_TOAST("Inquiry submitted successfully.");
         }
       } catch (err) {
-        var msg = err instanceof Error ? err.message : "Could not submit your enquiry right now.";
+        var msg = err instanceof Error ? err.message : "Could not submit your inquiry right now.";
         showFeedback(
           feedback,
           "error",
@@ -186,7 +186,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send Enquiry";
+          submitBtn.textContent = "Send Inquiry";
         }
       }
     });

@@ -3,7 +3,7 @@ window.EGN_PROFILE = {
   identity: {
     name: "Erastus Nyoike",
     title: "Financial Engineer, Actuarial Scientist & Data Scientist",
-    location: "Juja Town, Kenya (remote-first, EAT UTC+3)",
+    location: "Juja Town, Kenya (remote first, EAT UTC+3)",
     email: "actuarynyoike@gmail.com",
     emailLink: "mailto:actuarynyoike@gmail.com",
     whatsapp: "https://wa.me/254742419979",
@@ -27,10 +27,10 @@ window.EGN_PROFILE = {
     { path: "/contact/", label: "Contact" }
   ],
   services: [
-    "Quantitative Research & Financial Modelling",
+    "Quantitative Research & Financial Modeling",
     "Portfolio Optimization, Derivatives & Hedging",
     "Risk Management & Actuarial Consulting",
-    "Macro-Financial & Market Structure Research",
+    "Macro Financial & Market Structure Research",
     "Machine Learning, Econometrics & AI Solutions",
     "Data Engineering, Databases & API Pipelines",
     "Data Analytics & Business Intelligence",
